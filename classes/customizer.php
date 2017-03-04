@@ -51,11 +51,7 @@ class UCMM_WPBrigade_Entities {
       // 'transport'      => 'postMessage'
     ) );
 
-    $wp_customize->add_control(
-    new WP_Customize_Image_Control(
-    $wp_customize,
-    'ucmm_logo',
-    array(
+    $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'ucmm_wpbrigade_customization[ucmm_logo]', array(
       'label'		 => __( 'Logo Image:', 'ucmm-wpbrigade' ),
       'section'	 => 'ucmm_wpbrigade_logo_section',
       'priority'	=> 5,
@@ -109,7 +105,7 @@ class UCMM_WPBrigade_Entities {
       // 'transport'      => 'postMessage'
     ) );
 
-    $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'setting_background', array(
+    $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'ucmm_wpbrigade_customization[setting_background]', array(
       'label'		   => __( 'Background Image:', 'ucmm-wpbrigade' ),
       'section'	   => 'ucmm_wpbrigade_background_section',
       'priority'	 => 15,
@@ -133,7 +129,7 @@ class UCMM_WPBrigade_Entities {
       // 'transport'     => 'postMessage'
     ) );
 
-    $wp_customize->add_control( 'header_text', array(
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[header_text]', array(
       'label'						 => __('Header Text', 'ucmm-wpbrigade'),
       'section'					 => 'ucmm_wpbrigade_text_section',
       'priority'					=> 5,
@@ -147,7 +143,7 @@ class UCMM_WPBrigade_Entities {
       // 'transport'     => 'postMessage'
     ) );
 
-    $wp_customize->add_control( 'footer_text', array(
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[footer_text]', array(
       'label'						 => __('Footer Text', 'ucmm-wpbrigade'),
       'section'					 => 'ucmm_wpbrigade_text_section',
       'priority'				 => 10,

@@ -1,18 +1,24 @@
 === Under Construction & Maintenance Mode ===
 Contributors: WPBrigade, hiddenpearls, AbdulWahab610
 Donate link: http://wpbrigade.com/
-Tags: coming soon, under construction, maintenance mode,
+Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 3.0
-Tested up to: 4.7
-Stable tag: 1.0.0
+Tested up to: 4.7.2
+Stable tag: 1.0.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Under Construction & Maintenance Mode is a simple plugin for setting up Under Construction, Coming Soon and Maintenance Mode landing pages within 5 seconds using WordPress Customizer.
+Under Construction is a simple plugin for setting up Under Construction, Coming Soon and Maintenance Mode landing pages within 5 seconds using WordPress Customizer.
 
 == Description ==
 
 Under Construction, Maintenance Mode or Coming Soon landing page is needed when you are working hard to launch your website. This plugin helps you to post a message to your users while you can work behind the scenes.
+
+== Screenshots ==
+
+1. Under Construction by WPBrigade - [Demo page](https://wpbrigade.com/wordpress/plugins/construction-maintenance-mode/)
+1. Under Construction by WPBrigade - [settings page](https://wpbrigade.com/wordpress/plugins/construction-maintenance-mode/)
+1. Under Construction by WPBrigade - [Edit page with WordPress Customizer](https://wpbrigade.com/wordpress/plugins/construction-maintenance-mode/)
 
 
 == Installation ==
@@ -39,11 +45,13 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.0.1 =
+* Feedback integration.
+
 = 1.0.0 =
 * Initial Release.
-
 
 == Upgrade Notice ==
 
 = 1.0.1 =
-Coming Soon.
+Upgrade Immediately.

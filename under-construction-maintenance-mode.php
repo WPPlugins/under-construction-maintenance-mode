@@ -3,7 +3,7 @@
 * Plugin Name: Under Construction & Maintenance Mode
 * Plugin URI: https://wpbrigade.com/wordpress/plugins/construction-maintenance-mode/
 * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
-* Version: 1.0.0
+* Version: 1.0.1
 * Author: WPBrigade
 * Author URI: http://www.WPBrigade.com/
 * Requires at least: 4.0
@@ -27,7 +27,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
     /**
     * @var string
     */
-    public $version = '1.0.0';
+    public $version = '1.0.1';
 
     function __construct() {
 
@@ -43,6 +43,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
       $this->define( 'UCMM_WPBRIGADE_DIR_URL', plugin_dir_url( __FILE__ ) );
       $this->define( 'UCMM_WPBRIGADE_ROOT_PATH',  dirname( __FILE__ ) . '/' );
       $this->define( 'UCMM_WPBRIGADE_VERSION', $this->version );
+      $this->define( 'UCMM_WPBRIGADE_FEEDBACK_SERVER', 'https://wpbrigade.com/' );
       $this->define( 'UCMM_WPBRIGADE_MAIN_FILE', 'under-construction-maintenance-mode.php' );
     }
 
@@ -51,12 +52,14 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
       register_activation_hook  ( __FILE__, array( $this, 'ucmm_activation' ) );
       register_deactivation_hook( __FILE__, array( $this, 'ucmm_deactivation') );
 
-      add_action( 'init',                 array( $this, 'ucmm_redirect_customizer' ) );
-      add_action( 'plugins_loaded',       array( $this, 'ucmm_textdomain' ) );
-      add_filter( 'plugin_row_meta',      array( $this, 'ucmm_row_meta'), 10, 2 );
-      add_action( 'admin_enqueue_scripts',array( $this, 'ucmm_admin_scripts' ) );
-      add_action( 'parse_request',        array( $this, 'ucmm_parse_request'), 10, 1  );
-      add_action( 'admin_menu',				 	  array( $this, 'ucmm_callback_url' ), 99 );
+      add_action( 'init',                   array( $this, 'ucmm_redirect_customizer' ) );
+      add_action( 'plugins_loaded',         array( $this, 'ucmm_textdomain' ) );
+      add_filter( 'plugin_row_meta',        array( $this, 'ucmm_row_meta'), 10, 2 );
+      add_action( 'admin_enqueue_scripts',  array( $this, 'ucmm_admin_scripts' ) );
+      add_action( 'parse_request',          array( $this, 'ucmm_parse_request'), 10, 1  );
+      add_action( 'admin_menu',				 	    array( $this, 'ucmm_callback_url' ), 99 );
+      add_action( 'admin_footer',           array( $this, 'ucmm_add_deactive_modal' ) );
+      add_action( 'wp_ajax_ucmm_deactivate',array( $this, 'ucmm_deactivate' ) );
     }
 
     public function includes() {
@@ -166,6 +169,65 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
     public function ucmm_admin_scripts() {
       wp_enqueue_style( 'ucmm_stlye', plugins_url( 'assets/css/style.css', __FILE__ ), array(), UCMM_WPBRIGADE_VERSION );
       // wp_enqueue_script( 'ucmm_js', plugins_url( 'js/admin-custom.js', __FILE__ ), array(), time() );
+    }
+
+    /**
+     * Add deactivate modal layout.
+     */
+    public function ucmm_add_deactive_modal() {
+      global $pagenow;
+
+      if ( 'plugins.php' !== $pagenow ) {
+        return;
+      }
+
+      include UCMM_WPBRIGADE_DIR_PATH . 'includes/deactivate_modal.php';
+    }
+
+    function ucmm_deactivate() {
+
+      $email         = get_option( 'admin_email' );
+      $_reason       = sanitize_text_field( wp_unslash( $_POST['reason'] ) );
+      $reason_detail = sanitize_text_field( wp_unslash( $_POST['reason_detail'] ) );
+      $reason        = '';
+
+      if ( '1' == $_reason ) {
+        $reason = 'I only needed the plugin for a short period';
+      } elseif ( '2' == $_reason ) {
+        $reason = 'I found a better plugin';
+      } elseif ( '3' == $_reason ) {
+        $reason = 'The plugin broke my site';
+      } elseif ( '4' == $_reason ) {
+        $reason = 'The plugin suddenly stopped working';
+      } elseif ( '5' == $_reason ) {
+        $reason = 'I no longer need the plugin';
+      } elseif ( '6' == $_reason ) {
+        $reason = 'It\'s a temporary deactivation. I\'m just debugging an issue.';
+      } elseif ( '7' == $_reason ) {
+        $reason = 'Other';
+      }
+      $fields = array(
+        'email' 		        => $email,
+        'website' 			    => get_site_url(),
+        'action'            => 'Deactivate',
+        'reason'            => $reason,
+        'reason_detail'     => $reason_detail,
+        'blog_language'     => get_bloginfo( 'language' ),
+        'wordpress_version' => get_bloginfo( 'version' ),
+        'plugin_version'    => UCMM_WPBRIGADE_VERSION,
+        'plugin_name' 			=> 'Under Construction Free',
+      );
+
+      $response = wp_remote_post( UCMM_WPBRIGADE_FEEDBACK_SERVER, array(
+        'method'      => 'POST',
+        'timeout'     => 5,
+        'httpversion' => '1.0',
+        'blocking'    => false,
+        'headers'     => array(),
+        'body'        => $fields,
+      ) );
+
+      wp_die();
     }
 
     public function ucmm_callback_url() {

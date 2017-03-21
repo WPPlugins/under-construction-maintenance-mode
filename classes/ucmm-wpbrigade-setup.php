@@ -48,6 +48,11 @@ class UCMM_WPBrigade_Setting {
                 'desc'  => sprintf( __( 'Under Construction page is customizable through %1$sWordPress Customizer%2$s.', 'ucmm-wpbrigade' ), '<a href="' . admin_url( 'admin.php?page=under-construction-maintenance-mode' ) . '">', '</a>' ),
             ),
             // array(
+            //     'id'    => 'ucmm_wpbrigade_mc_lists',
+            //     'title' => __( 'MailChimp', 'ucmm-wpbrigade' ),
+            //     'desc'  => __( 'MailChimp Lists', 'ucmm-wpbrigade' ),
+            // ),
+            // array(
             //     'id'    => 'ucmm_wpbrigade_seo',
             //     'title' => __( 'SEO Configuration', 'ucmm-wpbrigade' ),
             //     'desc'  => __( 'SEO Configuration', 'ucmm-wpbrigade' ),
@@ -90,7 +95,7 @@ class UCMM_WPBrigade_Setting {
               // 'default'             => array( 'ucmm-wpbrigade_role_administrator' => 'Administrator'),
               'options'             => $ucmm_wpbrigade_roles
             ),
-        ),
+          ),
         // 'ucmm_wpbrigade_seo' => array(
         //   array(
         //       'name'              => 'ucmm-seo-locale',
@@ -148,7 +153,26 @@ class UCMM_WPBrigade_Setting {
         //       'type'              => 'text',
         //       'sanitize_callback' => 'sanitize_text_field'
         //   ),
-        // )
+        // ),
+        // 'ucmm_wpbrigade_mc_lists' => array(
+        //   array(
+        //     'name'  => 'ucmm-mc-api-key',
+        //     'label' => __( 'API Key:', 'ucmm-wpbrigade' ),
+        //     'desc'  => __( 'Mail Chimp Key.', 'ucmm-wpbrigade' ),
+        //     'type'  => 'text'
+        //   ),
+        //   array(
+        //     'name'    => 'selectbox',
+        //     'label'   => __( 'Lists', 'ucmm-wpbrigade' ),
+        //     'desc'    => __( 'Select the List', 'ucmm-wpbrigade' ),
+        //     'type'    => 'select',
+        //     'default' => 'no',
+        //     'options' => array(
+        //         // 'yes' => '55555555555555555',
+        //         // 'no'  => '66666666666666666'
+        //     )
+        //   ),
+        // ),
       );
 
       return $settings_fields;

@@ -126,7 +126,7 @@ class UCMM_WPBrigade_Entities {
       'default'				=> __("UNDER CONSTRUCTION", 'ucmm-wpbrigade'),
       'type'					=> 'option',
       'capability'		=> 'manage_options',
-      // 'transport'     => 'postMessage'
+      'transport'     => 'postMessage'
     ) );
 
     $wp_customize->add_control( 'ucmm_wpbrigade_customization[header_text]', array(
@@ -140,7 +140,7 @@ class UCMM_WPBrigade_Entities {
       'default'				=> __( 'We are working hard to bring you new experience', 'ucmm-wpbrigade' ),
       'type'					=> 'option',
       'capability'		=> 'manage_options',
-      // 'transport'     => 'postMessage'
+      'transport'     => 'postMessage'
     ) );
 
     $wp_customize->add_control( 'ucmm_wpbrigade_customization[footer_text]', array(
@@ -148,6 +148,32 @@ class UCMM_WPBrigade_Entities {
       'section'					 => 'ucmm_wpbrigade_text_section',
       'priority'				 => 10,
       'settings'				 => "ucmm_wpbrigade_customization[footer_text]"
+    ) );
+
+    //	=============================
+    //	= Section for Footer Love   =
+    //	=============================
+
+    $wp_customize->add_section( 'section_footer_love', array(
+      'title'				 => __( 'Show Some Love', 'ucmm-wpbrigade' ),
+      // 'description'	 => __( 'Show some love', 'ucmm-wpbrigade' ),
+      'priority'		 => 20,
+      'panel'				 => 'ucmm_wpbrigade_panel',
+    ) );
+
+    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_display_footer_text]', array(
+      'default'        => true,
+      'type'           => 'option',
+      'capability'		 => 'manage_options',
+      'transport'      => 'postMessage'
+    ) );
+
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_display_footer_text]', array(
+      'settings' => 'ucmm_wpbrigade_customization[ucmm_display_footer_text]',
+      'label'		=> __( 'Please help other learn about this free plugin by placing a small link in the footer. Thank you very much!', 'ucmm-wpbrigade'),
+      'section'	=> 'section_footer_love',
+      'priority' => 5,
+      'type'		 => 'checkbox',
     ) );
   }
 }

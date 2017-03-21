@@ -16,11 +16,27 @@ function ucmm_wpbrigade_option_key( $ucmm_key, $ucmm_wpbrigade_array ) {
   //   return false;
   // }
 }
+/**
+ * ucmm_wpbrigade_default_option_key
+ * @since 1.0.2
+ */
+function ucmm_wpbrigade_default_option_key( $ucmm_key, $ucmm_wpbrigade_array ) {
 
-$ucmm_bg     = ucmm_wpbrigade_option_key( 'setting_background', $ucmm_wpbrigade_array);
-$ucmm_logo   = ucmm_wpbrigade_option_key( 'ucmm_logo', $ucmm_wpbrigade_array);
-$ucmm_header = ucmm_wpbrigade_option_key( 'header_text', $ucmm_wpbrigade_array);
-$ucmm_footer = ucmm_wpbrigade_option_key( 'footer_text', $ucmm_wpbrigade_array);
+	if ( array_key_exists( $ucmm_key, $ucmm_wpbrigade_array ) ) {
+
+		return $ucmm_wpbrigade_array[ $ucmm_key ];
+
+  }
+	else {
+    return true;
+  }
+}
+
+$ucmm_bg     			= ucmm_wpbrigade_option_key( 'setting_background', $ucmm_wpbrigade_array);
+$ucmm_logo   			= ucmm_wpbrigade_option_key( 'ucmm_logo', $ucmm_wpbrigade_array);
+$ucmm_header 			= ucmm_wpbrigade_option_key( 'header_text', $ucmm_wpbrigade_array);
+$ucmm_footer 			= ucmm_wpbrigade_option_key( 'footer_text', $ucmm_wpbrigade_array);
+$ucmm_footer_love = ucmm_wpbrigade_default_option_key( 'ucmm_display_footer_text', $ucmm_wpbrigade_array);
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -44,8 +60,9 @@ $ucmm_footer = ucmm_wpbrigade_option_key( 'footer_text', $ucmm_wpbrigade_array);
     margin: 0;
     text-align: center;
     width: 100%;
-    background: url(<?php echo null != $ucmm_bg ? $ucmm_bg : plugins_url( 'img/coming-soon.jpg', __FILE__ ); ?>);
+    background: url(<?php echo null != $ucmm_bg ? $ucmm_bg : plugins_url( 'img/coming-soon.png', __FILE__ ); ?>);
     background-size: cover;
+    background-position: center;
   }
   h1{
     /*display: table-header-group;
@@ -53,9 +70,11 @@ $ucmm_footer = ucmm_wpbrigade_option_key( 'footer_text', $ucmm_wpbrigade_array);
     font-size: 60px;
     color: #fff;
     text-transform: uppercase;
+		margin: 0;
   }
   .ucmm-logo{
-    display: table-cell;
+    /*display: table-cell;*/
+		padding-top: 70px;
     vertical-align: middle;
     text-align: center;
     width: 100%;
@@ -68,8 +87,25 @@ $ucmm_footer = ucmm_wpbrigade_option_key( 'footer_text', $ucmm_wpbrigade_array);
     width: 100%;*/
     font-size: 20px;
     color: #fff;
-    text-transform: uppercase;
+		margin: 0;
+    font-family: inherit;
+    /*text-transform: uppercase;*/
   }
+	.footer-love {
+	  position: absolute;
+		color: #fff;
+	  right: 0;
+	  bottom: 0;
+	  padding-right: 20px;
+	  padding-bottom: 5px;
+	}
+	.footer-love a{
+		text-decoration: none;
+		color: #fff;
+	}
+	.footer-love a:hover{
+		color: #3BB9FF;
+	}
 </style>
 <?php
 if ( $ucmm_logo ) {
@@ -80,9 +116,11 @@ if ( $ucmm_logo ) {
 ?>
 </head>
 <body>
+<!-- <div class="ucmm-container"> -->
+
 
 <div class="ucmm-logo">
-  <?php echo $_ucmm_logo;?>
+  <?php //echo $_ucmm_logo;?>
   <h1><?php if ( $ucmm_header ) {
     echo $ucmm_header;
   } else {
@@ -93,9 +131,15 @@ if ( $ucmm_logo ) {
   } else {
 		echo __( 'We are working hard to bring you new experience', 'ucmm-wpbrigade' );
 	} ?> </h2>
+
 </div>
+<?php if ( $ucmm_footer_love ) : ?>
+	<div class="footer-love">
+		Powered by: <a href="https://wordpress.org/plugins/under-construction-maintenance-mode/" target="_blank">WPBrigade</a>
+	</div>
+<?php endif; ?>
 
-
+<!-- </div> -->
 
 </body>
 </html>

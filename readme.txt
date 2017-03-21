@@ -3,8 +3,8 @@ Contributors: WPBrigade, hiddenpearls, AbdulWahab610
 Donate link: http://wpbrigade.com/
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 3.0
-Tested up to: 4.7.2
-Stable tag: 1.0.1
+Tested up to: 4.7.3
+Stable tag: 1.0.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -16,9 +16,9 @@ Under Construction, Maintenance Mode or Coming Soon landing page is needed when 
 
 == Screenshots ==
 
-1. Under Construction by WPBrigade - [Demo page](https://wpbrigade.com/wordpress/plugins/construction-maintenance-mode/)
-1. Under Construction by WPBrigade - [settings page](https://wpbrigade.com/wordpress/plugins/construction-maintenance-mode/)
-1. Under Construction by WPBrigade - [Edit page with WordPress Customizer](https://wpbrigade.com/wordpress/plugins/construction-maintenance-mode/)
+1. Under Construction by WPBrigade - [Demo page](https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/)
+1. Under Construction by WPBrigade - [settings page](https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/)
+1. Under Construction by WPBrigade - [Edit page with WordPress Customizer](https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/)
 
 
 == Installation ==
@@ -45,6 +45,11 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.0.2 =
+* PostMessage Integration i.e no more refrsh while editing the page in customizer.
+* Added new default theme
+* Code cleanup
+
 = 1.0.1 =
 * Feedback integration.
 
@@ -53,5 +58,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.0.1 =
+= 1.0.2 =
 Upgrade Immediately.

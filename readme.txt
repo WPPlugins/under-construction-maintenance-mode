@@ -1,10 +1,10 @@
-=== Under Construction & Maintenance Mode ===
+=== Under Construction, Coming Soon & Maintenance Mode ===
 Contributors: WPBrigade, hiddenpearls, AbdulWahab610
 Donate link: http://wpbrigade.com/
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 3.0
-Tested up to: 4.7.3
-Stable tag: 1.0.2
+Tested up to: 4.9
+Stable tag: 1.0.3
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,6 +45,15 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.0.3 =
+* New Feature: Custimize all the layout with WordPress Customizer and see it live preview along with changes live.
+* New Feature: Add your own logo for Under Construction Page.
+* New Feature: Add Social Media links at Under Construction Page.
+* New Feature: SEO Configuration for Under Construction Page.
+* New Feature: Add Google Analytics tracking for Under Construction Page.
+* New Feature: Customize Under Construction Page with Custom CSS section.
+* New Feature: Change Under Construction Page Background with WordPress Customizer.
+
 = 1.0.2 =
 * PostMessage Integration i.e no more refrsh while editing the page in customizer.
 * Added new default theme
@@ -58,5 +67,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.0.2 =
-Upgrade Immediately.
+= 1.0.3 =
+Upgrade Immediately - 4.9 Compatible and A whole set of NEW FEATURES for FREE :)

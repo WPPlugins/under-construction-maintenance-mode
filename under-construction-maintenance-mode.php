@@ -3,11 +3,11 @@
 * Plugin Name: Under Construction & Maintenance Mode
 * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/
 * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
-* Version: 1.0.2
+* Version: 1.0.3
 * Author: WPBrigade
 * Author URI: https://www.WPBrigade.com/
 * Requires at least: 4.0
-* Tested up to: 4.7.3
+* Tested up to: 4.9
 * Text Domain: ucmm-wpbrigade
 * Domain Path: /languages
 *
@@ -27,7 +27,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
     /**
     * @var string
     */
-    public $version = '1.0.2';
+    public $version = '1.0.3';
 
     function __construct() {
 
@@ -109,9 +109,9 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
       if ( ! empty($_GET['page'] ) ) {
         if( $_GET['page'] == "under-construction-maintenance-mode" ){
 
-          // wp_redirect( admin_url(  "customize.php?autofocus[panel]=ucmm_wpbrigade_panel&url=".home_url()."/ucmm-customize.php?watch=ucmm-customizer" ) );
+          wp_redirect( admin_url( ) ."customize.php?autofocus[panel]=ucmm_wpbrigade_panel&url=".home_url()."/ucmm-customize.php?watch=ucmm-customizer" );
 
-          wp_redirect(get_admin_url()."customize.php?url=".home_url()."/ucmm-customize.php?watch=ucmm-customizer");
+          // wp_redirect(get_admin_url()."customize.php?url=".home_url()."/ucmm-customize.php?watch=ucmm-customizer");
         }
       }
     }

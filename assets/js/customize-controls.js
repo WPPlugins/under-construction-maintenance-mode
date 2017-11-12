@@ -3,6 +3,26 @@
  */
 ( function( $ ) {
 
+    // header text h1
+  	// wp.customize( 'ucmm_wpbrigade_customization[ucmm_logo_width]', function( value ) {
+  	// 	value.bind( function( newval ) {
+    //
+    //     if ( '' != newval) {
+    //       $('#customize-preview iframe').contents().find( '.ucmm-logo img' ).css( 'width',  newval );
+    //     }
+    //
+  	// 	} );
+  	// } );
+    // // header text h1
+  	// wp.customize( 'ucmm_wpbrigade_customization[ucmm_logo_height]', function( value ) {
+  	// 	value.bind( function( newval ) {
+    //
+    //     if ( '' != newval) {
+    //       $('#customize-preview iframe').contents().find( '.ucmm-logo img' ).css( 'height',  newval );
+    //     }
+    //
+  	// 	} );
+  	// } );
 	// header text h1
 	wp.customize( 'ucmm_wpbrigade_customization[header_text]', function( value ) {
 		value.bind( function( newval ) {

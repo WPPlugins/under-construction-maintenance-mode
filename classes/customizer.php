@@ -48,7 +48,7 @@ class UCMM_WPBrigade_Entities {
     array(
       'type'					=> 'option',
       'capability'		=> 'manage_options',
-      // 'transport'      => 'postMessage'
+      'transport'      => 'postMessage'
     ) );
 
     $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'ucmm_wpbrigade_customization[ucmm_logo]', array(
@@ -75,7 +75,7 @@ class UCMM_WPBrigade_Entities {
         'default'					=> $logo_default[$logo],
         'type'						=> 'option',
         'capability'			=> 'manage_options',
-        // 'transport'       => 'postMessage'
+        'transport'       => 'postMessage'
       ));
 
       $wp_customize->add_control( $logo_control[$logo], array(
@@ -97,12 +97,12 @@ class UCMM_WPBrigade_Entities {
       'priority'		 => 10,
       'panel'				 => 'ucmm_wpbrigade_panel',
     ) );
-
-    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[setting_background]', array(
-      // 'default'       =>  plugins_url( 'img/bg.jpg', __FILE__ ) ,
+  
+   $wp_customize->add_setting( 'ucmm_wpbrigade_customization[setting_background]', array(
+      'default'        =>  UCMM_WPBRIGADE_DIR_URL . 'img/coming-soon.png',
       'type'					 => 'option',
       'capability'		 => 'manage_options',
-      // 'transport'      => 'postMessage'
+      'transport'      => 'postMessage'
     ) );
 
     $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'ucmm_wpbrigade_customization[setting_background]', array(
@@ -259,7 +259,7 @@ class UCMM_WPBrigade_Entities {
     ) );
 
     $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_custom_css]', array(
-      'default'         => "/* You can add your custom CSS here. */",
+      //'default'         => "/* You can add your custom CSS here. */",
       'type'						=> 'option',
       'capability'			=> 'manage_options',
       'transport'       => 'postMessage'
@@ -269,6 +269,8 @@ class UCMM_WPBrigade_Entities {
       'label'						 => __( 'Customize CSS', 'ucmm-wpbrigade' ),
       'type'						 => 'textarea',
       'section'					 => 'ucmm_section_css',
+      'input_attrs' => array(
+      'placeholder' => __( 'You can add your custom CSS here.', 'ucmm-wpbrigade' ) ),
       'priority'				 => 5,
       'settings'				 => 'ucmm_wpbrigade_customization[ucmm_custom_css]'
     ) );
@@ -330,7 +332,7 @@ class UCMM_WPBrigade_Entities {
     ) );
 
     $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_ga_tracking_code]', array(
-      'default'         => "/* Google Analytics Tracking Code here. */",
+      //'default'         => "/* Google Analytics Tracking Code here. */",
       'type'						=> 'option',
       'capability'			=> 'manage_options',
       'transport'       => 'postMessage'
@@ -341,6 +343,8 @@ class UCMM_WPBrigade_Entities {
       'type'						 => 'textarea',
       'section'					 => 'ucmm_ga_tracking_section',
       'priority'				 => 5,
+      'input_attrs' => array(
+        'placeholder' => __( 'Google Analytics Tracking Code here.', 'ucmm-wpbrigade' ) ),
       'settings'				 => 'ucmm_wpbrigade_customization[ucmm_ga_tracking_code]'
     ) );
   }

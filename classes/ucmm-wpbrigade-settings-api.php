@@ -102,7 +102,7 @@ if ( !class_exists( 'UCMM_WPBrigade_Settings_API' ) ):
 
         if ( isset($section['desc']) && !empty($section['desc']) ) {
           $section['desc'] = '<div class="inside">' . $section['desc'] . '</div>';
-          $callback = create_function('', 'echo "' . str_replace( '"', '\"', $section['desc'] ) . '";');
+          $callback = call_user_func( array( $this, 'get_description' ), $section['desc']  ); 
         } else if ( isset( $section['callback'] ) ) {
           $callback = $section['callback'];
         } else {
@@ -148,7 +148,40 @@ if ( !class_exists( 'UCMM_WPBrigade_Settings_API' ) ):
         register_setting( $section['id'], $section['id'], array( $this, 'sanitize_options' ) );
       }
     }
+    
+    /**
+     * Get Section description.
+     *
+     * @param string $desc description.
+     * @since  1.0.4
+     * @return string $desc description of control.
+     */
+    function get_description( $desc ) {
+      return $desc;
+    }
 
+  /**
+		* Prints out all settings sections added to a particular settings page
+		*
+		* @since 1.0.4
+		*/
+    function do_settings_sections( $page ) {
+			global $wp_settings_sections, $wp_settings_fields;
+
+			if ( !isset($wp_settings_sections) || !isset($wp_settings_sections[$page]) )
+			return;
+
+			foreach ( (array) $wp_settings_sections[$page] as $section ) {
+				echo "<h3>{$section['title']}</h3>\n";
+				echo  $section['callback'] ;
+				if ( !isset($wp_settings_fields) || !isset($wp_settings_fields[$page]) || !isset($wp_settings_fields[$page][$section['id']]) )
+				continue;
+				echo '<table class="form-table">';
+				do_settings_fields($page, $section['id']);
+				echo '</table>';
+			}
+		}
+      
     /**
     * Get field description for display
     *
@@ -509,7 +542,7 @@ if ( !class_exists( 'UCMM_WPBrigade_Settings_API' ) ):
               <?php
               do_action( 'wsa_form_top_' . $form['id'], $form );
               settings_fields( $form['id'] );
-              do_settings_sections( $form['id'] );
+              $this->do_settings_sections( $form['id'] );
               do_action( 'wsa_form_bottom_' . $form['id'], $form );
               if ( isset( $this->settings_fields[ $form['id'] ] ) ):
                 ?>
@@ -620,7 +653,7 @@ if ( !class_exists( 'UCMM_WPBrigade_Settings_API' ) ):
           <?php
         endif;
       }
-
+     
     }
 
   endif;

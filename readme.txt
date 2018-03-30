@@ -4,7 +4,7 @@ Donate link: http://wpbrigade.com/
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 3.0
 Tested up to: 4.9
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,6 +45,16 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.0.4 - 2018-03-31 =
+
+* New Feature: Social Icons.
+* Enhancement: Logo Live Change in Customizer.
+* Enhancement: Background Image Live Change in Customizer.
+* Enhancement: Custom css Live Change in Customizer.
+* Enhancement: Placeholder added for Google Analytics and Custom CSS control.
+* Bug Fix: Deprecated function call on  line number  105.
+
+
 = 1.0.3 =
 * New Feature: Custimize all the layout with WordPress Customizer and see it live preview along with changes live.
 * New Feature: Add your own logo for Under Construction Page.
@@ -67,5 +77,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.0.3 =
+= 1.0.4 =
 Upgrade Immediately - 4.9 Compatible and A whole set of NEW FEATURES for FREE :)

@@ -4,7 +4,7 @@ Donate link: http://wpbrigade.com/
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 3.0
 Tested up to: 4.9
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,6 +45,11 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.0.5 - 2018-09-24 =
+
+* New Feature: Top  admin  menu to quick check (enable/disable)status.
+* New Feature: Help page added.
+
 = 1.0.4 - 2018-03-31 =
 
 * New Feature: Social Icons.
@@ -77,5 +82,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.0.4 =
+= 1.0.5 =
 Upgrade Immediately - 4.9 Compatible and A whole set of NEW FEATURES for FREE :)

@@ -18,6 +18,7 @@ class UCMM_WPBrigade_Setting {
 
       add_action( 'admin_init', array( $this, 'ucmm_wpbrigade_setting_init' ) );
       add_action( 'admin_menu', array( $this, 'ucmm_wpbrigade_setting_menu' ) );
+      add_action( 'wp_ajax_ucmm_help', array( $this, 'download_help' ) );
     }
 
     function ucmm_wpbrigade_setting_init() {
@@ -37,6 +38,7 @@ class UCMM_WPBrigade_Setting {
       add_submenu_page( 'ucmm_settings', __( 'Settings', 'ucmm-wpbrigade' ), __( 'Settings', 'ucmm-wpbrigade' ), 'manage_options', "ucmm_settings", array( $this, 'plugin_page' ) );
 
       add_submenu_page( 'ucmm_settings', __( 'Customizer', 'ucmm-wpbrigade' ), __( 'Customizer', 'ucmm-wpbrigade' ), 'manage_options', "under-construction-maintenance-mode", '__return_null' );
+      add_submenu_page( 'ucmm_settings', __( 'Help', 'ucmm-wpbrigade' ), __( 'Help', 'ucmm-wpbrigade' ), 'manage_options', 'ucmm-help', array( $this, 'ucmm_help_page' ) );
 
     }
 
@@ -203,6 +205,39 @@ class UCMM_WPBrigade_Setting {
 
         return $pages_options;
     }
+    /**
+     * get info 
+     * @since 1.0.5
+     */
+    public function ucmm_help_page() {
 
+		 include UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-logs.php';
+
+			$html = '<div class="ucmm-wpbrigade-help-page">';
+			$html .= '<h2>Help & Troubleshooting</h2>';
+			$html .= sprintf( __( 'Free support is available on the %1$s plugin support forums%2$s.', 'ucmm-wpbrigade' ), '<a href="https://wordpress.org/support/plugin/under-construction-maintenance-mode" target="_blank">', '</a>' );
+			$html .="<br /><br />";
+			$html .= 'Found a bug or have a feature request? Please submit an issue <a href="https://wpbrigade.com/contact/" target="_blank">here</a>!';
+			$html .= '<pre><textarea rows="25" cols="75" readonly="readonly">';
+			$html .= Uccm_Logs_Info::get_sysinfo();
+			$html .= '</textarea></pre>';
+			$html .= '<input type="button" class="button ucmm-wpbrigade-log-file" value="' . __( 'Download Log File', 'ucmm-wpbrigade' ) . '"/>';
+			$html .= '<span class="ucmm-log-file-sniper"><img src="'. admin_url( 'images/wpspin_light.gif' ) .'" /></span>';
+			$html .= '<span class="ucmm-log-file-text">Simple Social Buttons Log File Downloaded Successfully!</span>';
+			$html .= '</div>';
+			echo $html;
+    }
+    /**
+     * call back function of download help ajax
+     * @since 1.0.5
+     */
+    public function download_help(){
+        include UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-logs.php';
+		echo Uccm_Logs_Info::get_sysinfo();
+		wp_die();
+    }
 }
+
+
+
 endif;

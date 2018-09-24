@@ -48,4 +48,47 @@
   });
   });
 
+  /** Help file download script **/
+
+
+  $('.ucmm-wpbrigade-log-file').on('click', function (event) {
+
+    event.preventDefault();
+
+    $.ajax({
+
+      url: ajaxurl,
+      type: 'POST',
+      data: {
+        action: 'ucmm_help',
+      },
+      beforeSend: function () {
+        $('.ucmm-log-file-sniper').show();
+      },
+      success: function (response) {
+
+        $('.ucmm-log-file-sniper').hide();
+        $('.ucmm-log-file-text').show();
+
+        if (!window.navigator.msSaveOrOpenBlob) { // If msSaveOrOpenBlob() is supported, then so is msSaveBlob().
+          $('<a />', {
+            "download": 'under-construction-log.txt',
+            "href": 'data:text/plain;charset=utf-8,' + encodeURIComponent(response),
+          }).appendTo("body")
+            .click(function () {
+              $(this).remove()
+            })[0].click()
+        } else {
+          var blobObject = new Blob([response]);
+          window.navigator.msSaveBlob(blobObject, 'under-construction-log.txt');
+        }
+
+        setTimeout(function () {
+          $(".ucmm-log-file-text").fadeOut()
+        }, 3000);
+      }
+    });
+
+  });
+
 })(jQuery);

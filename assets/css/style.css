@@ -87,3 +87,79 @@
   display: none;
   color: #009306;
 }
+
+/*--Side bar style--*/
+#ucmm_wpbrigade_setting {
+  width: calc( 100% - 325px);
+  float: left;
+  padding-right: 30px;
+  padding-top:30px;
+}
+
+.ucmm-wpbrigade .wpbr-sidebar {
+  padding-top:30px;
+  width: 295px;
+  float: right;
+  box-sizing: border-box;
+}
+.ucmm-wpbrigade .postbox {
+  padding: 0 10px 10px 10px;
+}
+
+.ucmm-wpbrigade .wpbr-sidebar h2 {
+  margin: 0;
+  padding: 10px;
+  border-bottom: 1px solid #000;
+  color: #000;
+  padding-left: 30px;
+
+}
+
+.ucmm-wpbrigade .wpbr-sidebar ul li a {
+  width: 100%;
+  display: block;
+  position: relative;
+}
+.ucmm-wpbrigade .wpbr-sidebar .dashicons {
+  position: absolute;
+  right: 10px;
+  margin-top: 3px;
+}
+.ucmm-wpbrigade .wpbr-sidebar .button{
+  color: #000;
+  border-color:transparent;
+}
+.ucmm-wpbrigade .wpbr-sidebar .button:hover{
+  border-color : #000;
+}
+.ucmm-wpbrigade .wpbr-sidebar h2 .dashicons{
+  position : absolute;
+  left : 10px;
+  top : 5px;
+  font-size : 23px;
+}
+.ucmm-wpbrigade .wpbr-sidebar .plugins_lists a{
+  color:#000;
+  font-size:14px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.wpbr-sidebar .dashicons-twitter:before{
+  color:#1da1f2;
+}
+.wpbr-sidebar .dashicons-facebook:before{
+  color:#4267b2;
+}
+.wpbr-sidebar .dashicons-wordpress:before{
+  color:#00a0d2;
+}
+
+.ucmm-wpbrigade .plugins_lists li{
+  padding-left:10px;
+}
+
+.ucmm-wpbrigade .plugins_lists li a:hover{
+  text-decoration:underline;
+}

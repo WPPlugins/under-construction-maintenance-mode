@@ -1,8 +1,8 @@
 <?php
 /**
-* @var $ucmm_wpbrigade_array get_option
-* @since 1.0.0
-*/
+ * @var $ucmm_wpbrigade_array get_option
+ * @since 1.0.0
+ */
 $ucmm_wpbrigade_array = (array) get_option( 'ucmm_wpbrigade_customization' );
 
 
@@ -14,75 +14,75 @@ function ucmm_wpbrigade_option_key( $ucmm_key, $ucmm_wpbrigade_array ) {
 
 	}
 	// else {
-	//   return false;
+	// return false;
 	// }
 }
 /**
-* ucmm_wpbrigade_default_option_key
-* @since 1.0.2
-*/
-function ucmm_wpbrigade_default_option_key( $ucmm_key, $ucmm_wpbrigade_array , $default = true ) {
+ * ucmm_wpbrigade_default_option_key
+ *
+ * @since 1.0.2
+ */
+function ucmm_wpbrigade_default_option_key( $ucmm_key, $ucmm_wpbrigade_array, $default = true ) {
 
 	if ( array_key_exists( $ucmm_key, $ucmm_wpbrigade_array ) ) {
 
 		return $ucmm_wpbrigade_array[ $ucmm_key ];
 
-	}
-	else {
+	} else {
 		return $default;
 	}
 }
 
-$ucmm_bg     			= ucmm_wpbrigade_option_key( 'setting_background', $ucmm_wpbrigade_array);
-$ucmm_logo   			= ucmm_wpbrigade_option_key( 'ucmm_logo', $ucmm_wpbrigade_array);
-$ucmm_header 			= ucmm_wpbrigade_option_key( 'header_text', $ucmm_wpbrigade_array);
-$ucmm_footer 			= ucmm_wpbrigade_option_key( 'footer_text', $ucmm_wpbrigade_array);
-$ucmm_logo_width 	= ucmm_wpbrigade_option_key( 'ucmm_logo_width', $ucmm_wpbrigade_array);
-$ucmm_logo_height = ucmm_wpbrigade_option_key( 'ucmm_logo_height', $ucmm_wpbrigade_array);
-$ucmm_seo_title 	= ucmm_wpbrigade_option_key( 'ucmm_seo_title', $ucmm_wpbrigade_array);
-$ucmm_seo_description = ucmm_wpbrigade_option_key( 'ucmm_seo_description', $ucmm_wpbrigade_array);
-$ucmm_seo_url 	= ucmm_wpbrigade_option_key( 'ucmm_seo_url', $ucmm_wpbrigade_array);
-$ucmm_seo_sitename = ucmm_wpbrigade_option_key( 'ucmm_seo_sitename', $ucmm_wpbrigade_array);
-$ucmm_seo_admin = ucmm_wpbrigade_option_key( 'ucmm_seo_admin', $ucmm_wpbrigade_array);
-$ucmm_seo_keywords = ucmm_wpbrigade_option_key( 'ucmm_seo_keywords', $ucmm_wpbrigade_array);
-$ucmm_custom_css  = ucmm_wpbrigade_option_key( 'ucmm_custom_css', $ucmm_wpbrigade_array );
+$ucmm_bg                = ucmm_wpbrigade_option_key( 'setting_background', $ucmm_wpbrigade_array );
+$ucmm_logo              = ucmm_wpbrigade_option_key( 'ucmm_logo', $ucmm_wpbrigade_array );
+$ucmm_header            = ucmm_wpbrigade_option_key( 'header_text', $ucmm_wpbrigade_array );
+$ucmm_footer            = ucmm_wpbrigade_option_key( 'footer_text', $ucmm_wpbrigade_array );
+$ucmm_logo_width        = ucmm_wpbrigade_option_key( 'ucmm_logo_width', $ucmm_wpbrigade_array );
+$ucmm_logo_height       = ucmm_wpbrigade_option_key( 'ucmm_logo_height', $ucmm_wpbrigade_array );
+$ucmm_seo_title         = ucmm_wpbrigade_option_key( 'ucmm_seo_title', $ucmm_wpbrigade_array );
+$ucmm_seo_description   = ucmm_wpbrigade_option_key( 'ucmm_seo_description', $ucmm_wpbrigade_array );
+$ucmm_seo_url           = ucmm_wpbrigade_option_key( 'ucmm_seo_url', $ucmm_wpbrigade_array );
+$ucmm_seo_sitename      = ucmm_wpbrigade_option_key( 'ucmm_seo_sitename', $ucmm_wpbrigade_array );
+$ucmm_seo_admin         = ucmm_wpbrigade_option_key( 'ucmm_seo_admin', $ucmm_wpbrigade_array );
+$ucmm_seo_keywords      = ucmm_wpbrigade_option_key( 'ucmm_seo_keywords', $ucmm_wpbrigade_array );
+$ucmm_custom_css        = ucmm_wpbrigade_option_key( 'ucmm_custom_css', $ucmm_wpbrigade_array );
 $ucmm_ga_tracking_code  = ucmm_wpbrigade_option_key( 'ucmm_ga_tracking_code', $ucmm_wpbrigade_array );
-$ucmm_footer_love = ucmm_wpbrigade_default_option_key( 'ucmm_display_footer_text', $ucmm_wpbrigade_array);
+$ucmm_footer_love       = ucmm_wpbrigade_default_option_key( 'ucmm_display_footer_text', $ucmm_wpbrigade_array );
+$ucmm_schedule_end_time = ucmm_wpbrigade_default_option_key( 'ucmm_schedule_end', $ucmm_wpbrigade_array );
+$ucmm_show_end_time     = ucmm_wpbrigade_default_option_key( 'ucmm_schedule_show_end_time', $ucmm_wpbrigade_array );
 
 
-$social_icons  =array( 'ucmm_facebook_c', 'ucmm_twitter_c', 'ucmm_linkedin_c', 'ucmm_google_c', 'ucmm_youtube_c', 'ucmm_instagram_c', 'ucmm_pinterest_c', 'ucmm_codepen_c' );
-$social_links = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_google', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
 
-$ucmm_social_icons = array();
-$ucmm_social_links = array();
+$social_network = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
 
-for( $i = 0;  $i < count( $social_icons ) ; $i++ ){
+$social_links = array();
 
-	 $ucmm_social_icons[ $social_icons[$i]] = ucmm_wpbrigade_default_option_key( $social_icons[$i], $ucmm_wpbrigade_array, '');
-	 $ucmm_social_links[ $social_links[$i]] = ucmm_wpbrigade_default_option_key( $social_links[$i], $ucmm_wpbrigade_array, '');
+foreach ( $social_network as $key => $value ) {
+
+	$ucmm_social_links[ $value ] = ucmm_wpbrigade_option_key( $value, $ucmm_wpbrigade_array );
 
 }
-
 ?>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-	<!-- <link rel="icon" href="<?php //echo site_icon_url();?>" sizes="32x32" /> -->
+	<!-- <link rel="icon" href="<?php // echo site_icon_url(); ?>" sizes="32x32" /> -->
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-	<meta name="title" content="<?php echo $ucmm_seo_title;?>" />
-	<meta name="description" content="<?php echo $ucmm_seo_description;?>" />
-	<meta name="url" content="<?php echo $ucmm_seo_url;?>" />
-	<meta name="site_name" content="<?php echo $ucmm_seo_sitename;?>" />
-	<meta name="author" content="<?php echo $ucmm_seo_admin;?>">
-	<meta name="keywords" content="<?php echo $ucmm_seo_keywords;?>">
-	<title><?php echo get_bloginfo('name'); ?></title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="title" content="<?php echo $ucmm_seo_title; ?>" />
+	<meta name="description" content="<?php echo $ucmm_seo_description; ?>" />
+	<meta name="url" content="<?php echo $ucmm_seo_url; ?>" />
+	<meta name="site_name" content="<?php echo $ucmm_seo_sitename; ?>" />
+	<meta name="author" content="<?php echo $ucmm_seo_admin; ?>">
+	<meta name="keywords" content="<?php echo $ucmm_seo_keywords; ?>">
+	<title><?php echo get_bloginfo( 'name' ); ?></title>
 	
-	<link href="<?php echo  plugins_url( 'assets/css/fa-brands.min.css', __FILE__ ) ?>" rel="stylesheet">
-	<link href="<?php echo  plugins_url( 'assets/css/fontawesome.min.css', __FILE__ ) ?>" rel="stylesheet">
+	<link href="<?php echo plugins_url( 'assets/css/fa-brands.min.css', __FILE__ ); ?>" rel="stylesheet">
+	<link href="<?php echo plugins_url( 'assets/css/fontawesome.min.css', __FILE__ ); ?>" rel="stylesheet">
 	
 	<!--Adding Google analytics code-->
 	<?php if ( ! empty( $ucmm_ga_tracking_code ) ) : ?>
-  <?php echo $ucmm_ga_tracking_code; ?>
-  <?php endif; ?>
+		<?php echo $ucmm_ga_tracking_code; ?>
+	<?php endif; ?>
 
 	<style media="screen">
 	html{
@@ -106,7 +106,7 @@ for( $i = 0;  $i < count( $social_icons ) ; $i++ ){
 		margin: 0;
 	}
 	.ucmm-logo{
-		<?php if ( '' == $ucmm_logo ): ?>
+		<?php if ( '' == $ucmm_logo ) : ?>
 		padding-top: 70px;
 		<?php else : ?>
 		padding-top: 20px;
@@ -119,8 +119,8 @@ for( $i = 0;  $i < count( $social_icons ) ; $i++ ){
 		color: #fff;
 	}
 	.ucmm-logo img{
-		width: <?php echo empty( $ucmm_logo_width )? '100px' : $ucmm_logo_width ; ?>;
-		height: <?php echo empty( $ucmm_logo_height )? '100px' : $ucmm_logo_height; ?>;
+		width: <?php echo empty( $ucmm_logo_width ) ? '100px' : $ucmm_logo_width; ?>;
+		height: <?php echo empty( $ucmm_logo_height ) ? '100px' : $ucmm_logo_height; ?>;
 	}
 	h2{
 		font-size: 20px;
@@ -188,10 +188,21 @@ for( $i = 0;  $i < count( $social_icons ) ; $i++ ){
 	.ucmm-codepen-icon{
 		background: #000;
 	}
-	/* Icons style end here */
+
+	/*----- schedule time-----*/
+	.ucmm_schedule_time{
+		padding-top: 15px;
+		font-size: 50px;
+		color: #fff;
+}
+@media only screen and (max-width: 600px) {
+	h1{
+		font-size:40px;
+	}
+}
 
 	<?php if ( ! empty( $ucmm_custom_css ) ) : ?>
-	<?php echo $ucmm_custom_css; ?>
+		<?php echo $ucmm_custom_css; ?>
 	<?php endif; ?>
 	</style>
 
@@ -199,71 +210,84 @@ for( $i = 0;  $i < count( $social_icons ) ; $i++ ){
 <body>
 	<div class="ucmm-logo">
 
- 	<img src="<?php echo $ucmm_logo?>" style="<?php echo ( '' == $ucmm_logo )? 'display:none' : '';?>"  >
+	 <img src="<?php echo $ucmm_logo; ?>" style="<?php echo ( '' == $ucmm_logo ) ? 'display:none' : ''; ?>"  >
 
-		<h1><?php if ( $ucmm_header ) {
+		<h1>
+		<?php
+		if ( $ucmm_header ) {
 			echo $ucmm_header;
 		} else {
-			echo __("UNDER CONSTRUCTION", 'ucmm-wpbrigade');
-		} ?></h1>
-		<h2> <?php if ( $ucmm_footer ) {
+			echo __( 'UNDER CONSTRUCTION', 'ucmm-wpbrigade' );
+		}
+		?>
+		</h1>
+		<h2> 
+		<?php
+		if ( $ucmm_footer ) {
 			echo $ucmm_footer;
 		} else {
 			echo __( 'We are working hard to bring you new experience', 'ucmm-wpbrigade' );
-		} ?> </h2>
+		}
+		?>
+		 </h2>
 
 	</div>
+
+<?php if ( $ucmm_show_end_time && $ucmm_schedule_end_time ) : ?>
+	<div class="ucmm_schedule_time">
 	
+		</div>
+<?php endif; ?>
 	<div class="ucmm-social-icons">
 	<?php
- /*	
-   $social_icons  =array( 'ucmm_facebook_c', 'ucmm_twitter_c', 'ucmm_linkedin_c', 'ucmm_google_c', 'ucmm_youtube_c', 'ucmm_instagram_c', 'ucmm_pinterest_c', 'ucmm_codepen_c' );
-  $social_links = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_google', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
- */
+	/*
+	$social_icons  =array( 'ucmm_facebook_c', 'ucmm_twitter_c', 'ucmm_linkedin_c', 'ucmm_google_c', 'ucmm_youtube_c', 'ucmm_instagram_c', 'ucmm_pinterest_c', 'ucmm_codepen_c' );
+	$social_links = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_google', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
+	*/
 
 
-	if ( true == $ucmm_social_icons['ucmm_facebook_c'] ) {
-		
-   echo '<a class="ucmm-facebook-icon ucmm-icon" href="'. $ucmm_social_links['ucmm_facebook'] . '"><i class="fab fa-facebook-f"></i></a>';
-	 
+	if ( ! empty( $ucmm_social_links['ucmm_facebook'] ) ) {
+
+		echo '<a class="ucmm-facebook-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_facebook'] . '"><i class="fab fa-facebook-f"></i></a>';
+
 	}
-	if ( true == $ucmm_social_icons['ucmm_twitter_c'] ) {
-	 
+	if ( ! empty( $ucmm_social_links['ucmm_twitter'] ) ) {
+
 		echo '<a class="ucmm-twitter-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_twitter'] . '"><i class="fab fa-twitter"></i></a>';
-   
+
 	}
-	if ( true == $ucmm_social_icons['ucmm_linkedin_c'] ) {
-	 
+	if ( ! empty( $ucmm_social_links['ucmm_linkedin'] ) ) {
+
 		echo '<a class="ucmm-linkedin-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_linkedin'] . '"><i class="fab fa-linkedin"></i></a>';
-	 
+
 	}
-	if ( true == $ucmm_social_icons['ucmm_google_c'] ) {
-	 
-		echo '<a class="ucmm-google-icon ucmm-icon" href="' .$ucmm_social_links['ucmm_google']. '"><i class="fab fa-google-plus-g"></i></a>';
-	 
+	if ( ! empty( $ucmm_social_links['ucmm_google'] ) ) {
+
+		echo '<a class="ucmm-google-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_google'] . '"><i class="fab fa-google-plus-g"></i></a>';
+
 	}
-	if( true == $ucmm_social_icons['ucmm_youtube_c'] ) {
-	 
+	if ( ! empty( $ucmm_social_links['ucmm_youtube'] ) ) {
+
 		echo '<a class="ucmm-youtube-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_youtube'] . '"><i class="fab fa-youtube"></i></a>';
-	 
+
 	}
-	if( true == $ucmm_social_icons['ucmm_instagram_c'] ) {
-	 
+	if ( ! empty( $ucmm_social_links['ucmm_instagram'] ) ) {
+
 		echo '<a class="ucmm-instagram-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_instagram'] . '"><i class="fab fa-instagram"></i></a>';
-	 
+
 	}
-	if( true == $ucmm_social_icons['ucmm_pinterest_c'] ) {
-	 
-		echo '<a class="ucmm-pinterest-icon ucmm-icon" href="'. $ucmm_social_links['ucmm_pinterest'] .'"><i class="fab fa-pinterest"></i></a>';
-	 
+	if ( ! empty( $ucmm_social_links['ucmm_pinterest'] ) ) {
+
+		echo '<a class="ucmm-pinterest-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_pinterest'] . '"><i class="fab fa-pinterest"></i></a>';
+
 	}
-	if( true == $ucmm_social_icons['ucmm_codepen_c'] ) {
-	 
+	if ( ! empty( $ucmm_social_links['ucmm_codepen'] ) ) {
+
 		echo '<a class="ucmm-codepen-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_codepen'] . '"><i class="fab fa-codepen"></i></a>';
-	 
-	} 
-	 
-	 
+
+	}
+
+
 	?>
 
 	</div>
@@ -274,4 +298,50 @@ for( $i = 0;  $i < count( $social_icons ) ; $i++ ){
 	<?php endif; ?>
 
 </body>
+
+<?php if ( $ucmm_show_end_time && $ucmm_schedule_end_time ) : // statr if  to show counter add counter script ?>
+<script>
+
+   
+	 
+
+// Set the date we're counting down to.
+var endDate = "<?php echo date( 'F j, Y H:i:s', strtotime( $ucmm_schedule_end_time ) ); ?>";
+var countDownDate = new Date( endDate ).getTime();
+
+// Update the count down every 1 second
+var x = setInterval(function() {
+
+  // Get today's date and time
+  var currentTime = new Date().toLocaleString("en-US", {timeZone: "<?php echo get_option( 'timezone_string' ); ?>"})
+	
+	var now = new Date( currentTime ).getTime();
+  // Find the distance between now and the count down date
+  var distance = countDownDate - now;
+
+  // Time calculations for days, hours, minutes and seconds
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+	var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+	
+	if( days >   0 ){
+		days = days + "d "
+	}else{
+		days = ''
+	}
+  // Display the result in the element with id="demo"
+  document.querySelector('.ucmm_schedule_time').innerHTML = days + hours + "h "
+  + minutes + "m " + seconds + "s ";
+
+  // If the count down is finished, write some text 
+  if (distance < 0) {
+	clearInterval(x);
+	document.querySelector('.ucmm_schedule_time').innerHTML = "<?php esc_html_e( 'Website is now live. You will be redirect to homepage shortly. If you not redirect please refresh page. ', 'ucmm-wpbrigade' )?>";
+	window.location.reload();
+	}
+}, 1000);
+
+</script>
+<?php endif; // end if to show counter add counter script ?>
 </html>

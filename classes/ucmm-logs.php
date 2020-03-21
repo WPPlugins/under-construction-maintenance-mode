@@ -42,13 +42,12 @@ class Uccm_Logs_Info {
 		// Plugin Configuration
 		$html .= "\n" . '-- Under Construction & Maintenance Mode --' . "\n\n";
 		$html .= 'Plugin Version:           ' . UCMM_WPBRIGADE_VERSION . "\n";
-		
-		$html .= 'Plugin Settings:                   ' . print_r( $ucmm_setting_options, true ) . "\n";
-        $html .= 'Customizer Settings                    ' . print_r( $ucmm_customization_option, true ) . "\n";
-		
+
+		$html .= 'Plugin Settings:          ' . print_r( $ucmm_setting_options, true ) . "\n";
+    $html .= 'Customizer Settings       ' . print_r( $ucmm_customization_option, true ) . "\n";
 
 
-		// Server Configuration
+		// Server Configuration 
 		$html .= "\n" . '-- Server Configuration --' . "\n\n";
 		$html .= 'Operating System:         ' . php_uname( 's' ) . "\n";
 		$html .= 'PHP Version:              ' . PHP_VERSION . "\n";

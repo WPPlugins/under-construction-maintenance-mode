@@ -61,6 +61,7 @@
       type: 'POST',
       data: {
         action: 'ucmm_help',
+        'help_nonce' : mc_api.help_nonce
       },
       beforeSend: function () {
         $('.ucmm-log-file-sniper').show();

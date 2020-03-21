@@ -1,10 +1,10 @@
 === Under Construction, Coming Soon & Maintenance Mode ===
 Contributors: WPBrigade, hiddenpearls, AbdulWahab610
-Donate link: http://wpbrigade.com/
+Donate link: https://wpbrigade.com/
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 3.0
-Tested up to: 4.9
-Stable tag: 1.0.5
+Tested up to: 5.4
+Stable tag: 1.0.6
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -37,17 +37,26 @@ This section describes how to install the plugin and get it working.
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
 = 2) Configure =
-1. Reach out to the Under Construction & Maintenance Mode-> Settings Page. It contains all the settings.
+1. Reach out to the Under Construction & Maintenance Mode -> Settings Page. It contains all the settings.
 2. Check the Activate button to enable the Under Construction mode.
 3. If you want to Disable Roles for admin or someone else. Choose Disable Roles option.
-4. Under Construction & Maintenance Mode->Customizer can be used to change the text, logo or background.
+4. Under Construction & Maintenance Mode -> Customizer can be used to change the text, logo, background and many more.
 
 
 == Changelog ==
 
+
+= 1.0.6 - 2020-03-21 =
+
+* New Feature: Maintenance mode scheduling mode added.
+* New Feature: Auto UCMM customizer panel focus.
+* Enhancement: Improve user experience for social icon customizer settings.
+* Enhancement: Removed Google+ social icon.
+* Compatibility: Compatible with WordPress 5.4
+
 = 1.0.5 - 2018-09-24 =
 
-* New Feature: Top  admin  menu to quick check (enable/disable)status.
+* New Feature: Top admin menu to quick check (enable/disable) status.
 * New Feature: Help page added.
 
 = 1.0.4 - 2018-03-31 =
@@ -55,13 +64,13 @@ This section describes how to install the plugin and get it working.
 * New Feature: Social Icons.
 * Enhancement: Logo Live Change in Customizer.
 * Enhancement: Background Image Live Change in Customizer.
-* Enhancement: Custom css Live Change in Customizer.
+* Enhancement: Custom CSS Live Change in Customizer.
 * Enhancement: Placeholder added for Google Analytics and Custom CSS control.
 * Bug Fix: Deprecated function call on  line number  105.
 
 
 = 1.0.3 =
-* New Feature: Custimize all the layout with WordPress Customizer and see it live preview along with changes live.
+* New Feature: Customize all the layout with WordPress Customizer and see it live preview along with changes live.
 * New Feature: Add your own logo for Under Construction Page.
 * New Feature: Add Social Media links at Under Construction Page.
 * New Feature: SEO Configuration for Under Construction Page.
@@ -70,7 +79,7 @@ This section describes how to install the plugin and get it working.
 * New Feature: Change Under Construction Page Background with WordPress Customizer.
 
 = 1.0.2 =
-* PostMessage Integration i.e no more refrsh while editing the page in customizer.
+* PostMessage Integration, no more refresh while editing the page in customizer.
 * Added new default theme
 * Code cleanup
 
@@ -82,5 +91,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.0.5 =
-Upgrade Immediately - 4.9 Compatible and A whole set of NEW FEATURES for FREE :)
+= 1.0.6 =
+Upgrade Immediately - 5.4 Compatible and A whole set of NEW FEATURES for FREE :)

@@ -3,11 +3,11 @@
  * Plugin Name: Under Construction & Maintenance Mode
  * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/
  * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/
  * Requires at least: 4.0
- * Tested up to: 4.9
+ * Tested up to: 5.4
  * Text Domain: ucmm-wpbrigade
  * Domain Path: /languages
  *
@@ -17,7 +17,7 @@
  */
 
 /**
- *
+ *UnderConstruction main class.
  */
 
 if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
@@ -27,19 +27,25 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '1.0.5';
+		public $version = '1.0.6';
 
-    /**
-     * @var array
-     * @since 1.0.5
-     */
-    public $ucmm_settings;
+		/**
+		 * @var array
+		 * @since 1.0.5
+		 */
+		public $ucmm_settings;
+
+		/**
+		 * @var array
+		 * @since 1.0.6
+		 */
+		public $ucmm_customize_settings;
 
 		function __construct() {
 
 			$this->define_constants();
 			$this->_hooks();
-      $this->includes();
+			$this->includes();
 		}
 
 		public function define_constants() {
@@ -72,7 +78,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			add_action( 'wp_ajax_ucmm_mc_api', array( $this, 'ucmm_mc_api_function' ) );
 			add_action( 'wp_ajax_nopriv_ucmm_mc_api', array( $this, 'ucmm_mc_api_function' ) );
 			add_action( 'admin_bar_menu', array( $this, 'ucmm_admin_top_menu' ), 100 );
-			add_action( 'admin_footer', array( $this, 'ucmm_admin_css' ), 11);
+			add_action( 'admin_footer', array( $this, 'ucmm_admin_css' ), 11 );
 		}
 
 		public function includes() {
@@ -123,30 +129,74 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			if ( ! empty( $_GET['page'] ) ) {
 				if ( $_GET['page'] == 'under-construction-maintenance-mode' ) {
 
-					wp_redirect( admin_url() . 'customize.php?autofocus[panel]=ucmm_wpbrigade_panel&url=' . home_url() . '/ucmm-customize.php?watch=ucmm-customizer' );
+					wp_redirect( admin_url() . 'customize.php?url=' . home_url() . '/ucmm-customize.php?watch=ucmm-customizer&customize=ucmm' );
 
 					// wp_redirect(get_admin_url()."customize.php?url=".home_url()."/ucmm-customize.php?watch=ucmm-customizer");
 				}
 			}
 		}
 
-		function ucmm_parse_request( $wp ) {
+		/**
+		 * is Maintenance mode start.
+		 *
+		 * @since 1.0.6
+		 */
+		function is_ucmm_time() {
 
+			if ( get_option( 'timezone_string' ) ) {
+				date_default_timezone_set( get_option( 'timezone_string' ) );
+			}
+			$ucmm_now            = time();
+			$schedule_start      = isset( $this->ucmm_customize_settings['ucmm_schedule_start'] ) ? $this->ucmm_customize_settings['ucmm_schedule_start'] : null;
+			$ucmm_schedule_start = isset( $schedule_start ) ? strtotime( $schedule_start ) : false;
+			$schedule_end        = isset( $this->ucmm_customize_settings['ucmm_schedule_end'] ) ? $this->ucmm_customize_settings['ucmm_schedule_end'] : null;
+			if ( ! $schedule_end && $ucmm_now > $ucmm_schedule_start ) {
+					return true;
+			}
+
+			$ucmm_schedule_end = isset( $schedule_end ) ? strtotime( $schedule_end ) : false;
+
+			// Only for debugging
+			// echo "<br>";
+			// var_dump('1111111111' ,strtotime( $schedule_start ), date( 'm/d/Y h:i:s a', $ucmm_schedule_start ), get_option('timezone_string') );
+			// echo "<br>";
+			// var_dump( strtotime( $schedule_end ), date( 'm/d/Y h:i:s a', $ucmm_schedule_end ),  get_option('timezone_string') );
+			// echo "<br>";
+			// var_dump( date( 'm/d/Y h:i:s a', $ucmm_now ),  get_option('timezone_string') );
+
+			if ( $ucmm_now > $ucmm_schedule_start && $ucmm_now <= $ucmm_schedule_end ) {
+				return true;
+			} else {
+				return false;
+			}
+
+		}
+
+
+		function ucmm_parse_request( $wp ) {
 			global $wp_customize, $current_user;
 			$current_user_role = current( $current_user->roles );
-
 			// For front page.
 			$ucmm_settings = get_option( 'ucmm_wpbrigade_setting' );
 
 			if ( isset( $ucmm_settings['ucmm-status'] ) && 'on' == $ucmm_settings['ucmm-status'] && ! $wp_customize ) {
 
-				if ( ! isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
+				$schedule_start = isset( $this->ucmm_customize_settings['ucmm_schedule_start'] ) ? $this->ucmm_customize_settings['ucmm_schedule_start'] : null;
 
-					include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
-					exit();
+				// if schedule settings on.
+				if ( isset( $schedule_start ) && ( $this->is_ucmm_time() ) ) {
+					if ( ! isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
+						include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
+						exit();
+					}
 				}
-
-				return;
+				// if schedule settings off.
+				if ( ! isset( $schedule_start ) ) {
+					if ( ! isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
+						include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
+						exit();
+					}
+				}
 			}
 
 			// For customizer.
@@ -165,9 +215,18 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		 * @since 1.0.9
 		 */
 		function loginpress_customizer_js() {
+
 			wp_enqueue_script( 'jquery' );
 			wp_enqueue_script( 'ucmm-customize-control', plugins_url( 'assets/js/customize-controls.js', __FILE__ ), array( 'jquery', 'customize-preview' ), UCMM_WPBRIGADE_VERSION, true );
-			wp_localize_script( 'ucmm-customize-control', 'UCMM', array( 'url_path' => plugin_dir_url( __FILE__ ) ) );
+
+			wp_localize_script(
+				'ucmm-customize-control',
+				'UCMM',
+				array(
+					'url_path'  => plugin_dir_url( __FILE__ ),
+					'autoFocus' => ( isset( $_GET['customize'] ) && $_GET['customize'] == 'ucmm' ) ? true : false,
+				)
+			);
 		}
 		/**
 		 * Define constant if not already set
@@ -210,9 +269,12 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			*  3rd Attribute is the Data itself in which we pass the admin-ajax path in array.
 			*/
 			wp_localize_script(
-				'ucmm-js', 'mc_api', array(
-					'ajaxurl' => admin_url( 'admin-ajax.php' ),
-					'loader'  => admin_url( '/images/spinner.gif' ),
+				'ucmm-js',
+				'mc_api',
+				array(
+					'ajaxurl'    => admin_url( 'admin-ajax.php' ),
+					'loader'     => admin_url( '/images/spinner.gif' ),
+					'help_nonce' => wp_create_nonce( 'ucmm_help_nonce' ),
 				)
 			);
 		}
@@ -372,7 +434,8 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			);
 
 			$response = wp_remote_post(
-				UCMM_WPBRIGADE_FEEDBACK_SERVER, array(
+				UCMM_WPBRIGADE_FEEDBACK_SERVER,
+				array(
 					'method'      => 'POST',
 					'timeout'     => 5,
 					'httpversion' => '1.0',
@@ -415,9 +478,9 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 				endif;
 		  endforeach;
 		}
-    /**
-     * @since 1.0.5
-     */
+		/**
+		 * @since 1.0.5
+		 */
 		public function ucmm_admin_top_menu() {
 			global $wp_admin_bar;
 			$value = $this->ucmm_get_options( 'ucmm-status', 'off' );
@@ -432,55 +495,55 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 				$wp_admin_bar->add_menu( $argsParent );
 			}
 
-    }
-    
-    /**
-     * custom css for admin.
-     * @since 1.0.5
-     */
-    public function ucmm_admin_css(){
-    echo  '<style>
+		}
+
+		/**
+		 * custom css for admin.
+		 *
+		 * @since 1.0.5
+		 */
+		public function ucmm_admin_css() {
+			echo '<style>
      #wp-admin-bar-ucmm_top_menu a{
       background: #9522ce;
      }
       #wp-admin-bar-ucmm_top_menu a:hover{
       background: #731f9c !important;
       color:#fff!important;
-     }  
-    
+     }
+
       </style>';
 
-    }
-    /**
-     * Get setting option uccm options
-     * @since 1.0.5
-     * @param string $ucmm_key option key in options.
-     * @param mixed    $default_value default value of the option.
-     * 
-     * @return mixed  any type will me return.
-     */
-    public    function ucmm_get_options( $ucmm_key, $default_value = false ) {
-      
-      $ucmm_wpbrigade_array = $this->ucmm_settings;
-      if ( array_key_exists( $ucmm_key, $ucmm_wpbrigade_array ) ) {
+		}
+		/**
+		 * Get setting option uccm options
+		 *
+		 * @since 1.0.5
+		 * @param string $ucmm_key option key in options.
+		 * @param mixed  $default_value default value of the option.
+		 *
+		 * @return mixed  any type will me return.
+		 */
+		public function ucmm_get_options( $ucmm_key, $default_value = false ) {
 
-        return $ucmm_wpbrigade_array[ $ucmm_key ];
-
-      }
-      else {
-        return $default_value;
-      }
-      }
-      /**
-       * set setting of ucmm.
-       * @since 1.0.5
-       */
-      public function ucmm_set_setting(){
-        $this->ucmm_settings =  (array)get_option( 'ucmm_wpbrigade_setting' );
-      }
-}
+			$ucmm_wpbrigade_array = $this->ucmm_settings;
+			if ( array_key_exists( $ucmm_key, $ucmm_wpbrigade_array ) ) {
+				return $ucmm_wpbrigade_array[ $ucmm_key ];
+			} else {
+				return $default_value;
+			}
+		}
+		/**
+		 * set setting of ucmm.
+		 *
+		 * @since 1.0.5
+		 */
+		public function ucmm_set_setting() {
+			$this->ucmm_settings           = (array) get_option( 'ucmm_wpbrigade_setting' );
+			$this->ucmm_customize_settings = (array) get_option( 'ucmm_wpbrigade_customization' );
+		}
+	}
 
 endif;
 
 new UCMM_WPBrigade();
- 

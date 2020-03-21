@@ -206,7 +206,7 @@ class UCMM_WPBrigade_Setting {
         return $pages_options;
     }
     /**
-     * get info 
+     * get info
      * @since 1.0.5
      */
     public function ucmm_help_page() {
@@ -223,7 +223,7 @@ class UCMM_WPBrigade_Setting {
 			$html .= '</textarea></pre>';
 			$html .= '<input type="button" class="button ucmm-wpbrigade-log-file" value="' . __( 'Download Log File', 'ucmm-wpbrigade' ) . '"/>';
 			$html .= '<span class="ucmm-log-file-sniper"><img src="'. admin_url( 'images/wpspin_light.gif' ) .'" /></span>';
-			$html .= '<span class="ucmm-log-file-text">Simple Social Buttons Log File Downloaded Successfully!</span>';
+			$html .= '<span class="ucmm-log-file-text">Under Construction Log File Downloaded Successfully!</span>';
 			$html .= '</div>';
 			echo $html;
     }
@@ -231,11 +231,18 @@ class UCMM_WPBrigade_Setting {
      * call back function of download help ajax
      * @since 1.0.5
      */
-    public function download_help(){
-        include UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-logs.php';
-		echo Uccm_Logs_Info::get_sysinfo();
-		wp_die();
-    }
+     public function download_help(){
+
+       check_ajax_referer( 'ucmm_help_nonce', 'help_nonce' );
+
+       if ( ! current_user_can( 'manage_options' ) ) {
+         wp_die( 'error' );
+       }
+
+       include UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-logs.php';
+       echo Uccm_Logs_Info::get_sysinfo();
+       wp_die();
+     }
 }
 
 

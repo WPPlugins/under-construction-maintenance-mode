@@ -215,6 +215,23 @@ if ( !class_exists( 'UCMM_WPBrigade_Settings_API' ) ):
       echo $html;
     }
 
+     /**
+    * Displays a date time picket field field for a settings field
+    *
+    * @param array   $args settings field args
+    */
+    function callback_datetime_local( $args ) {
+
+      $value       = esc_attr( $this->get_option( $args['id'], $args['section'], $args['std'] ) );
+      $size        = isset( $args['size'] ) && !is_null( $args['size'] ) ? $args['size'] : 'regular';
+      $type        = isset( $args['type'] ) &&   $args['type']  == 'datetime_local'   ? 'datetime-local' : 'text';
+      $placeholder = empty( $args['placeholder'] ) ? '' : ' placeholder="' . $args['placeholder'] . '"';
+
+      $html        = sprintf( '<input type="%1$s" class="%2$s-text" id="%3$s[%4$s]" name="%3$s[%4$s]" value="%5$s"%6$s/>', $type, $size, $args['section'], $args['id'], $value, $placeholder );
+      $html       .= $this->get_field_description( $args );
+
+      echo $html;
+    }
     /**
     * Displays a url field for a settings field
     *
@@ -535,7 +552,7 @@ if ( !class_exists( 'UCMM_WPBrigade_Settings_API' ) ):
     */
     function show_forms() {
       ?>
-      <div class="metabox-holder">
+      <div class="wpbr-tabs-wrapper">
         <?php foreach ( $this->settings_sections as $form ) : ?>
           <div id="<?php echo $form['id']; ?>" class="group" style="display: none;">
             <form method="post" action="options.php">
@@ -553,8 +570,50 @@ if ( !class_exists( 'UCMM_WPBrigade_Settings_API' ) ):
             </form>
           </div>
         <?php endforeach; ?>
+				<div class="wpbr-sidebar">
+          <div class="sidebar postbox">
+            <h2> <span class="dashicons dashicons-share"></span> <?php esc_html_e( 'Spread the Word', 'ucmm-wpbrigade' )?></h2>
+              <ul>
+                <li>
+                  <a href="http://twitter.com/share?text=This is Under Construction and Maintenance Mode Plugin for WordPress&amp;url=https://wordpress.org/support/plugin/under-construction-maintenance-mode/" data-count="none" class="button twitter" target="_blank" title="<?php esc_html_e( 'Post to Twitter Now', 'ucmm-wpbrigade' )?>"><?php esc_html_e( 'Share on Twitter', 'ucmm-wpbrigade' )?><span class="dashicons dashicons-twitter"></span></a>
+                </li>
+                <li>
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/support/plugin/under-construction-maintenance-mode/" class="button facebook" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'ucmm-wpbrigade' )?>"><?php esc_html_e( 'Share on Facebook', 'ucmm-wpbrigade' )?><span class="dashicons dashicons-facebook"></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wordpress.org/support/plugin/under-construction-maintenance-mode/reviews/#new-post" class="button wordpress" target="_blank" title="<?php esc_html_e( 'Rate on WordPress.org', 'ucmm-wpbrigade' )?>"><?php esc_html_e( 'Rate on WordPress.org', 'ucmm-wpbrigade' )?><span class="dashicons dashicons-wordpress"></span>
+                  </a>
+                </li>
+                </ul>
+          </div>
+          <div class="sidebar postbox">
+            <h2><span class="dashicons dashicons-share-alt"> </span><?php esc_html_e( 'Recommended Plugins', 'ucmm-wpbrigade' )?></h2>
+              <!-- <p>Following are the plugins highly recommend by Team WPBrigade.</p> -->
+                <ul class="plugins_lists">
+                  <li>
+                    <a href="https://wpbrigade.com/wordpress/plugins/loginpress-pro/?utm_source=under-construction-maintenance-mode&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'ucmm-wpbrigade' )?>">LoginPress - Login Customizer</a>
+                  </li>
 
+                  <li>
+                    <a href="https://analytify.io/ref/73/?utm_source=under-construction-maintenance-mode&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'ucmm-wpbrigade' )?>">Google Analytics by Analytify
+                    </a>
+                  </li>
+
+                  <li>
+                    <a href="https://simplesocialbuttons.com/?utm_source=under-construction-maintenance-mode&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Social Sharing never been easy without social share Buttons.', 'ucmm-wpbrigade' )?>">Simple Social Buttons
+                    </a>
+                  </li>
+                  
+                  <li>
+                    <a href="https://wpbrigade.com/wordpress/plugins/related-posts/?utm_source=under-construction-maintenance-mode&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Related Posts Thumbnails', 'ucmm-wpbrigade' )?>">Related Posts Thumbnails 
+                    </a>
+                  </li>
+                </ul>
+          </div>
+          
       </div>
+
 
     <?php
       $this->script();

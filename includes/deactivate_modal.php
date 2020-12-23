@@ -222,7 +222,7 @@
             $('.message.error-message').show();
             return ;
           }
-          
+
           $.ajax({
             url: ajaxurl,
             type: 'POST',
@@ -230,6 +230,8 @@
               action        : 'ucmm_deactivate',
               reason        : _reason,
               reason_detail : _reason_details,
+              slug          : pluginSlug,
+              security			: mc_api.security,
             },
             beforeSend: function(){
               $(".ucmm-wpbrigade-spinner").show();

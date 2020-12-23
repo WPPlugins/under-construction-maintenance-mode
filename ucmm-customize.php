@@ -50,8 +50,9 @@ $ucmm_ga_tracking_code  = ucmm_wpbrigade_option_key( 'ucmm_ga_tracking_code', $u
 $ucmm_footer_love       = ucmm_wpbrigade_default_option_key( 'ucmm_display_footer_text', $ucmm_wpbrigade_array );
 $ucmm_schedule_end_time = ucmm_wpbrigade_default_option_key( 'ucmm_schedule_end', $ucmm_wpbrigade_array );
 $ucmm_show_end_time     = ucmm_wpbrigade_default_option_key( 'ucmm_schedule_show_end_time', $ucmm_wpbrigade_array );
-
-
+$ucmm_time_text_color 	= ucmm_wpbrigade_option_key( 'ucmm_schedule_text_color', $ucmm_wpbrigade_array );
+$ucmm_header_text_color = ucmm_wpbrigade_option_key( 'ucmm_header_text_color', $ucmm_wpbrigade_array );
+$ucmm_footer_text_color = ucmm_wpbrigade_option_key( 'ucmm_footer_text_color', $ucmm_wpbrigade_array );
 
 $social_network = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
 
@@ -75,10 +76,10 @@ foreach ( $social_network as $key => $value ) {
 	<meta name="author" content="<?php echo $ucmm_seo_admin; ?>">
 	<meta name="keywords" content="<?php echo $ucmm_seo_keywords; ?>">
 	<title><?php echo get_bloginfo( 'name' ); ?></title>
-	
+
 	<link href="<?php echo plugins_url( 'assets/css/fa-brands.min.css', __FILE__ ); ?>" rel="stylesheet">
 	<link href="<?php echo plugins_url( 'assets/css/fontawesome.min.css', __FILE__ ); ?>" rel="stylesheet">
-	
+
 	<!--Adding Google analytics code-->
 	<?php if ( ! empty( $ucmm_ga_tracking_code ) ) : ?>
 		<?php echo $ucmm_ga_tracking_code; ?>
@@ -97,11 +98,11 @@ foreach ( $social_network as $key => $value ) {
 		background-image: url(<?php echo null != $ucmm_bg ? $ucmm_bg : plugins_url( 'img/coming-soon.png', __FILE__ ); ?>);
 		background-size: cover;
 		background-position: center;
-		
+
 	}
 	h1{
 		font-size: 60px;
-		color: #fff;
+		color: <?php echo $ucmm_header_text_color?>;
 		text-transform: uppercase;
 		margin: 0;
 	}
@@ -112,7 +113,7 @@ foreach ( $social_network as $key => $value ) {
 		padding-top: 20px;
 		<?php endif; ?>
 		vertical-align: middle;
-		text-align: center; 
+		text-align: center;
 		width: 100%;
 		font-size: 50px;
 		font-weight: bold;
@@ -124,7 +125,7 @@ foreach ( $social_network as $key => $value ) {
 	}
 	h2{
 		font-size: 20px;
-		color: #fff;
+		color: <?echo $ucmm_footer_text_color?>;
 		margin: 0;
 		font-family: inherit;
 	}
@@ -165,35 +166,61 @@ foreach ( $social_network as $key => $value ) {
 		line-height: 40px;
 	}
 	.ucmm-facebook-icon{
-		background: #3b5998;
+		background: #4266C9;
+		<?php if( empty( $ucmm_social_links['ucmm_facebook'] ) ) { ?>
+		display: none;
+		<?php } ?>
+
+
 	}
 	.ucmm-twitter-icon{
-		background: #0084b4;
+		background: #1DA1F2;
+		<?php if( empty( $ucmm_social_links['ucmm_twitter'] ) ) {
+?>display: none
+<?php }?>
 	}
 	.ucmm-linkedin-icon{
-		background: #0077B5;
+		background: #2867B2;
+		<?php if( empty( $ucmm_social_links['ucmm_linkedin'] ) ) { ?>
+		display: none;
+		<?php } ?>
 	}
 	.ucmm-google-icon{
 		background: #d34836;
+		<?php if( empty( $ucmm_social_links['ucmm_google'] ) ) { ?>
+		display: none;
+		<?php } ?>
 	}
 	.ucmm-youtube-icon{
 		background: #FF0000;
+		<?php if( empty( $ucmm_social_links['ucmm_youtube'] ) ) { ?>
+		display: none;
+		<?php } ?>
 	}
 	.ucmm-instagram-icon{
-		background: #3f729b;
+		background: #DD2A7B;
+		<?php if( empty( $ucmm_social_links['ucmm_instagram'] ) ) { ?>
+		display: none;
+		<?php } ?>
 	}
 	.ucmm-pinterest-icon{
-		background: #C92228;
+		background: #BD081C;
+		<?php if( empty( $ucmm_social_links['ucmm_pinterest'] ) ) { ?>
+		display: none;
+		<?php } ?>
 	}
 	.ucmm-codepen-icon{
 		background: #000;
+		<?php if( empty( $ucmm_social_links['ucmm_codepen'] ) ) { ?>
+		display: none;
+		<?php } ?>
 	}
 
 	/*----- schedule time-----*/
 	.ucmm_schedule_time{
 		padding-top: 15px;
 		font-size: 50px;
-		color: #fff;
+		color: <? echo $ucmm_time_text_color?>;
 }
 @media only screen and (max-width: 600px) {
 	h1{
@@ -221,76 +248,65 @@ foreach ( $social_network as $key => $value ) {
 		}
 		?>
 		</h1>
-		<h2> 
+		<h2>
 		<?php
 		if ( $ucmm_footer ) {
 			echo $ucmm_footer;
 		} else {
-			echo __( 'We are working hard to bring you new experience', 'ucmm-wpbrigade' );
+			echo __( 'We are working hard to bring you new experience!', 'ucmm-wpbrigade' );
 		}
 		?>
 		 </h2>
 
 	</div>
 
-<?php if ( $ucmm_show_end_time && $ucmm_schedule_end_time ) : ?>
-	<div class="ucmm_schedule_time">
-	
-		</div>
-<?php endif; ?>
-	<div class="ucmm-social-icons">
+	<div class="ucmm_schedule_time"> </div>
+
 	<?php
 	/*
 	$social_icons  =array( 'ucmm_facebook_c', 'ucmm_twitter_c', 'ucmm_linkedin_c', 'ucmm_google_c', 'ucmm_youtube_c', 'ucmm_instagram_c', 'ucmm_pinterest_c', 'ucmm_codepen_c' );
 	$social_links = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_google', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
 	*/
-
-
-	if ( ! empty( $ucmm_social_links['ucmm_facebook'] ) ) {
-
+	if( is_customize_preview() ){
+		echo '<div class="ucmm-social-icons">';
 		echo '<a class="ucmm-facebook-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_facebook'] . '"><i class="fab fa-facebook-f"></i></a>';
-
-	}
-	if ( ! empty( $ucmm_social_links['ucmm_twitter'] ) ) {
-
-		echo '<a class="ucmm-twitter-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_twitter'] . '"><i class="fab fa-twitter"></i></a>';
-
-	}
-	if ( ! empty( $ucmm_social_links['ucmm_linkedin'] ) ) {
-
+		echo '<a class="ucmm-twitter-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_twitter']  . '"><i class="fab fa-twitter"></i></a>';
 		echo '<a class="ucmm-linkedin-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_linkedin'] . '"><i class="fab fa-linkedin"></i></a>';
-
-	}
-	if ( ! empty( $ucmm_social_links['ucmm_google'] ) ) {
-
-		echo '<a class="ucmm-google-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_google'] . '"><i class="fab fa-google-plus-g"></i></a>';
-
-	}
-	if ( ! empty( $ucmm_social_links['ucmm_youtube'] ) ) {
-
 		echo '<a class="ucmm-youtube-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_youtube'] . '"><i class="fab fa-youtube"></i></a>';
-
-	}
-	if ( ! empty( $ucmm_social_links['ucmm_instagram'] ) ) {
-
 		echo '<a class="ucmm-instagram-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_instagram'] . '"><i class="fab fa-instagram"></i></a>';
-
-	}
-	if ( ! empty( $ucmm_social_links['ucmm_pinterest'] ) ) {
-
 		echo '<a class="ucmm-pinterest-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_pinterest'] . '"><i class="fab fa-pinterest"></i></a>';
+		echo '<a class="ucmm-codepen-icon ucmm-icon" href="' .  $ucmm_social_links['ucmm_codepen'] . '"><i class="fab fa-codepen"></i></a>';
+		echo '</div>';
+	} else {
 
+		if( ! ( $ucmm_social_links['ucmm_facebook'] == '' && $ucmm_social_links['ucmm_twitter']  == '' && $ucmm_social_links['ucmm_linkedin'] == '' && $ucmm_social_links['ucmm_youtube'] == '' && $ucmm_social_links['ucmm_instagram'] == '' && $ucmm_social_links['ucmm_pinterest'] == '' && $ucmm_social_links['ucmm_codepen'] == '' ) ) {
+			echo '<div class="ucmm-social-icons">';
+		}
+		if( !($ucmm_social_links['ucmm_facebook'] == '' ) ){
+			echo '<a class="ucmm-facebook-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_facebook'] . '"><i class="fab fa-facebook-f"></i></a>';
+		}
+		if( !($ucmm_social_links['ucmm_twitter'] == '' ) ){
+			echo '<a class="ucmm-twitter-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_twitter'] . '"><i class="fab fa-twitter"></i></a>';
+		}
+		if( !( $ucmm_social_links['ucmm_linkedin'] == '' ) ){
+			echo '<a class="ucmm-linkedin-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_linkedin'] . '"><i class="fab fa-linkedin"></i></a>';
+		}
+		if( !( $ucmm_social_links['ucmm_youtube'] == '' ) ){
+			echo '<a class="ucmm-youtube-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_youtube'] . '"><i class="fab fa-youtube"></i></a>';
+		}
+		if( !( $ucmm_social_links['ucmm_instagram'] == '' ) ){
+			echo '<a class="ucmm-instagram-icon ucmm-icon" href="'. $ucmm_social_links['ucmm_instagram'] . '"><i class="fab fa-instagram"></i></a>';
+		}
+		if( !( $ucmm_social_links['ucmm_pinterest'] == '' ) ){
+			echo '<a class="ucmm-pinterest-icon ucmm-icon" href="'. $ucmm_social_links['ucmm_pinterest'] . '"><i class="fab fa-pinterest"></i></a>';
+		}
+		if( !( $ucmm_social_links['ucmm_codepen'] == '' ) ){
+			echo '<a class="ucmm-codepen-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_codepen'] . '"><i class="fab fa-codepen"></i></a>';
+		}
+		echo '</div>';
 	}
-	if ( ! empty( $ucmm_social_links['ucmm_codepen'] ) ) {
-
-		echo '<a class="ucmm-codepen-icon ucmm-icon" href="' . $ucmm_social_links['ucmm_codepen'] . '"><i class="fab fa-codepen"></i></a>';
-
-	}
-
-
 	?>
 
-	</div>
 	<?php if ( $ucmm_footer_love ) : ?>
 		<div class="footer-love">
 			<?php _e( 'Powered by:', 'ucmm-wpbrigade' ); ?> <a href="https://wordpress.org/plugins/under-construction-maintenance-mode/" target="_blank">WPBrigade</a>
@@ -302,9 +318,6 @@ foreach ( $social_network as $key => $value ) {
 <?php if ( $ucmm_show_end_time && $ucmm_schedule_end_time ) : // statr if  to show counter add counter script ?>
 <script>
 
-   
-	 
-
 // Set the date we're counting down to.
 var endDate = "<?php echo date( 'F j, Y H:i:s', strtotime( $ucmm_schedule_end_time ) ); ?>";
 var countDownDate = new Date( endDate ).getTime();
@@ -314,7 +327,7 @@ var x = setInterval(function() {
 
   // Get today's date and time
   var currentTime = new Date().toLocaleString("en-US", {timeZone: "<?php echo get_option( 'timezone_string' ); ?>"})
-	
+
 	var now = new Date( currentTime ).getTime();
   // Find the distance between now and the count down date
   var distance = countDownDate - now;
@@ -324,7 +337,7 @@ var x = setInterval(function() {
   var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
   var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
 	var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-	
+
 	if( days >   0 ){
 		days = days + "d "
 	}else{
@@ -334,13 +347,27 @@ var x = setInterval(function() {
   document.querySelector('.ucmm_schedule_time').innerHTML = days + hours + "h "
   + minutes + "m " + seconds + "s ";
 
-  // If the count down is finished, write some text 
+
+  // If the count down is finished, write some text
   if (distance < 0) {
 	clearInterval(x);
-	document.querySelector('.ucmm_schedule_time').innerHTML = "<?php esc_html_e( 'Website is now live. You will be redirect to homepage shortly. If you not redirect please refresh page. ', 'ucmm-wpbrigade' )?>";
-	window.location.reload();
+	document.querySelector('.ucmm_schedule_time').innerHTML = 
+	"<?php 
+		if ( ! is_customize_preview() ) {
+			esc_html_e( 'Website is now LIVE! will be redirected to homepage shortly. If not, please refresh the page.', 'ucmm-wpbrigade' );
+			
+		} else{
+			esc_html_e( 'Maintenance schedule has been expired. Please update the time or turn if off. ', 'ucmm-wpbrigade' );
+			}
+	?>";
+	if( distance == -1000 ) {
+		//Redirect after 3 seconds
+		setTimeout(function () {
+					location.reload( true );
+				}, 3000);
+		}
 	}
-}, 1000);
+}, 1000 );
 
 </script>
 <?php endif; // end if to show counter add counter script ?>

@@ -3,7 +3,7 @@
  * Plugin Name: Under Construction & Maintenance Mode
  * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/
  * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
- * Version: 1.0.6
+ * Version: 1.1.0
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/
  * Requires at least: 4.0
@@ -27,7 +27,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '1.0.6';
+		public $version = '1.1.0';
 
 		/**
 		 * @var array
@@ -67,18 +67,16 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			add_action( 'init', array( $this, 'ucmm_redirect_customizer' ) );
 			add_action( 'init', array( $this, 'ucmm_set_setting' ) );
 			add_action( 'plugins_loaded', array( $this, 'ucmm_textdomain' ) );
-			add_filter( 'plugin_row_meta', array( $this, 'ucmm_row_meta' ), 10, 2 );
 			add_action( 'admin_enqueue_scripts', array( $this, 'ucmm_admin_scripts' ) );
 			add_action( 'parse_request', array( $this, 'ucmm_parse_request' ), 10, 1 );
 			add_action( 'admin_menu', array( $this, 'ucmm_callback_url' ), 99 );
-			add_action( 'admin_footer', array( $this, 'ucmm_add_deactive_modal' ) );
-			add_action( 'admin_init', array( $this, 'ucmm_review_notice' ) );
 			add_action( 'wp_ajax_ucmm_deactivate', array( $this, 'ucmm_deactivate' ) );
-			add_action( 'customize_controls_enqueue_scripts', array( $this, 'loginpress_customizer_js' ) );
+			add_action( 'customize_controls_enqueue_scripts', array( $this, 'ucmm_customizer_js' ) );
 			add_action( 'wp_ajax_ucmm_mc_api', array( $this, 'ucmm_mc_api_function' ) );
 			add_action( 'wp_ajax_nopriv_ucmm_mc_api', array( $this, 'ucmm_mc_api_function' ) );
 			add_action( 'admin_bar_menu', array( $this, 'ucmm_admin_top_menu' ), 100 );
 			add_action( 'admin_footer', array( $this, 'ucmm_admin_css' ), 11 );
+
 		}
 
 		public function includes() {
@@ -87,6 +85,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			new UCMM_WPBrigade_Entities();
 			include_once UCMM_WPBRIGADE_DIR_PATH . 'classes/ucmm-wpbrigade-setup.php';
 			new UCMM_WPBrigade_Setting();
+			include_once UCMM_WPBRIGADE_DIR_PATH . 'classes/plugin-meta.php';
 		}
 
 		/**
@@ -137,7 +136,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		}
 
 		/**
-		 * is Maintenance mode start.
+		 * Time Remaining.
 		 *
 		 * @since 1.0.6
 		 */
@@ -146,25 +145,19 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			if ( get_option( 'timezone_string' ) ) {
 				date_default_timezone_set( get_option( 'timezone_string' ) );
 			}
+				// the timezone will be auto set according to the server timezone
+			else{
+				date_default_timezone_set( date_default_timezone_get() );
+			}
+			$ucmm_customize_settings = get_option( 'ucmm_wpbrigade_setting' );
 			$ucmm_now            = time();
 			$schedule_start      = isset( $this->ucmm_customize_settings['ucmm_schedule_start'] ) ? $this->ucmm_customize_settings['ucmm_schedule_start'] : null;
 			$ucmm_schedule_start = isset( $schedule_start ) ? strtotime( $schedule_start ) : false;
 			$schedule_end        = isset( $this->ucmm_customize_settings['ucmm_schedule_end'] ) ? $this->ucmm_customize_settings['ucmm_schedule_end'] : null;
-			if ( ! $schedule_end && $ucmm_now > $ucmm_schedule_start ) {
-					return true;
-			}
 
 			$ucmm_schedule_end = isset( $schedule_end ) ? strtotime( $schedule_end ) : false;
 
-			// Only for debugging
-			// echo "<br>";
-			// var_dump('1111111111' ,strtotime( $schedule_start ), date( 'm/d/Y h:i:s a', $ucmm_schedule_start ), get_option('timezone_string') );
-			// echo "<br>";
-			// var_dump( strtotime( $schedule_end ), date( 'm/d/Y h:i:s a', $ucmm_schedule_end ),  get_option('timezone_string') );
-			// echo "<br>";
-			// var_dump( date( 'm/d/Y h:i:s a', $ucmm_now ),  get_option('timezone_string') );
-
-			if ( $ucmm_now > $ucmm_schedule_start && $ucmm_now <= $ucmm_schedule_end ) {
+			if ( $ucmm_now > $ucmm_schedule_start && $ucmm_now <= $ucmm_schedule_end   ) {
 				return true;
 			} else {
 				return false;
@@ -172,49 +165,99 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 
 		}
 
+	/**
+	 * Check manual function to check if user has manually turned on ucmm mode or not
+	 * 
+	 * @return bool
+	 * @since 1.1.0
+	 */
+	function check_manual() { 
+		$ucmm_settings = get_option( 'ucmm_wpbrigade_setting' );
+		if( isset( $ucmm_settings['ucmm-status'] ) && 'on' == $ucmm_settings['ucmm-status'] ) { 
+			return true; 
+		} else { 
+			return false; 
+		}
+	}
 
-		function ucmm_parse_request( $wp ) {
-			global $wp_customize, $current_user;
-			$current_user_role = current( $current_user->roles );
-			// For front page.
-			$ucmm_settings = get_option( 'ucmm_wpbrigade_setting' );
+	/**
+	* Check schedule function to check if user has schduled mode turned on or not
+	*
+	* @return bool
+	* @since 1.1.0
+	*/
+	//schedule enabled and time set
+	function check_schedule() {
+		$ucmm_customizer_settings = get_option( 'ucmm_wpbrigade_customization' );
+		$is_schedule_checked			= $ucmm_customizer_settings['ucmm_schedule_show_end_time'];
 
-			if ( isset( $ucmm_settings['ucmm-status'] ) && 'on' == $ucmm_settings['ucmm-status'] && ! $wp_customize ) {
+		//if schedule is checked and time is remaining
+		if( $is_schedule_checked ) {
+			return true;
+		} else {
+			return false;
+		}
+	}
 
-				$schedule_start = isset( $this->ucmm_customize_settings['ucmm_schedule_start'] ) ? $this->ucmm_customize_settings['ucmm_schedule_start'] : null;
+	/**
+	* parse_request Fires once all query variables for the current request have been parsed.
+	* @param $wp Current WordPress environment instance (passed by reference)
+	* @since 1.0.0
+	*/
 
-				// if schedule settings on.
-				if ( isset( $schedule_start ) && ( $this->is_ucmm_time() ) ) {
-					if ( ! isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
-						include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
-						exit();
-					}
-				}
-				// if schedule settings off.
-				if ( ! isset( $schedule_start ) ) {
-					if ( ! isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
-						include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
-						exit();
-					}
-				}
-			}
+	function ucmm_parse_request( $wp ) {
 
-			// For customizer.
-			if ( isset( $wp_customize ) && isset( $_GET['watch'] ) && $_GET['watch'] == 'ucmm-customizer' ) {
+		// check to disable the enable page option if schedule endtime is less than current time 
+		global $wp_customize, $current_user, $user_login;
+		$ucmm_settings 		 = get_option( 'ucmm_wpbrigade_setting' );
+		$current_user_role = current( $current_user->roles );
 
-				include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
-				exit();
-				return;
-			}
+		// Main condition and excluded role/s AND [schedule is disabled] or should be false and time is left
+		if( $this->check_manual() && $this->check_schedule() && $this->is_ucmm_time() && !isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
 
+			include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
+			exit();
 		}
 
+		// check_schedule, time is remaining, excluded role/s AND [schedule is disabled] or should be true
+		if( $this->check_schedule() && !isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
+
+			if($this->is_ucmm_time()){
+				include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
+				exit();
+			}
+		}
+
+		// check_manual, time is remaining and excluded role/s AND [check_schedule is disabled] or should be false
+		if( $this->check_manual() && $this->check_schedule() && !isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
+
+			if( $this->is_ucmm_time() ){				
+				include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
+				exit();
+			}
+		}
+		
+		// check_manual, check_schedule unchecked and excluded role/s AND [check_schedule is disabled] or should be false
+		if( $this->check_manual() && $this->check_schedule() == false && !isset( $ucmm_settings['ucmm-enable'][ 'ucmm-wpbrigade_role_' . $current_user_role ] ) ) {
+			//Go to UCMM page
+			include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
+			exit();
+		}
+
+		// For customizer preview.
+		if( isset( $wp_customize ) && isset( $_GET['watch'] ) && $_GET['watch'] == 'ucmm-customizer' ) {
+			//Go to UCMM page
+			include UCMM_WPBRIGADE_DIR_PATH . 'ucmm-customize.php';
+			exit();
+		}
+
+	}
 		/**
 		 * Enqueue jQuery and use wp_localize_script.
 		 *
-		 * @since 1.0.9
+		 * @since 1.0.4
 		 */
-		function loginpress_customizer_js() {
+		function ucmm_customizer_js() {
 
 			wp_enqueue_script( 'jquery' );
 			wp_enqueue_script( 'ucmm-customize-control', plugins_url( 'assets/js/customize-controls.js', __FILE__ ), array( 'jquery', 'customize-preview' ), UCMM_WPBRIGADE_VERSION, true );
@@ -241,25 +284,9 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			}
 		}
 
-
-		public function ucmm_row_meta( $links, $file ) {
-
-			if ( strpos( $file, UCMM_WPBRIGADE_MAIN_FILE ) !== false ) {
-
-				// Set link for Reviews.
-				$new_links = array(
-					'<a href="https://wordpress.org/support/view/plugin-reviews/under-construction-maintenance-mode/" target="_blank"><span class="dashicons dashicons-thumbs-up"></span> ' . __( 'Vote!', 'ucmm-wpbrigade' ) . '</a>',
-				);
-
-				$links = array_merge( $links, $new_links );
-			}
-
-			return $links;
-		}
-
 		public function ucmm_admin_scripts() {
 			wp_enqueue_style( 'ucmm_stlye', plugins_url( 'assets/css/style.css', __FILE__ ), array(), UCMM_WPBRIGADE_VERSION );
-			wp_enqueue_script( 'ucmm-js', plugins_url( 'assets/js/main.js', __FILE__ ), array( 'jquery' ), '1.0.1', true );
+			wp_enqueue_script( 'ucmm-js', plugins_url( 'assets/js/main.js', __FILE__ ), array( 'jquery' ), UCMM_WPBRIGADE_VERSION, true );
 
 			/**
 			*  Localizes a registered script with data for a JavaScript variable.
@@ -275,109 +302,9 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 					'ajaxurl'    => admin_url( 'admin-ajax.php' ),
 					'loader'     => admin_url( '/images/spinner.gif' ),
 					'help_nonce' => wp_create_nonce( 'ucmm_help_nonce' ),
+					'security' 	 => wp_create_nonce( 'security_under-construction-maintenance-mode' ),
 				)
 			);
-		}
-
-		/**
-		 * Ask users to review our plugin on wordpress.org
-		 *
-		 * @since 1.0.1
-		 * @return boolean false
-		 */
-		public function ucmm_review_notice() {
-
-			$this->ucmm_review_dismissal();
-			$this->ucmm_review_pending();
-
-			$activation_time  = get_site_option( 'ucmm_active_time' );
-			$review_dismissal = get_site_option( 'ucmm_review_dismiss' );
-
-			if ( 'yes' == $review_dismissal ) {
-				return;
-			}
-
-			if ( ! $activation_time ) :
-
-				$activation_time = time();
-				add_site_option( 'ucmm_active_time', $activation_time );
-			endif;
-
-			// 1296000 = 15 Days in seconds.
-			if ( time() - $activation_time > 1296000 ) :
-				add_action( 'admin_notices', array( $this, 'ucmm_review_notice_message' ) );
-			endif;
-		}
-
-		/**
-		 *  Check and Dismiss review message.
-		 *
-		 *  @since 1.0.1
-		 */
-		private function ucmm_review_dismissal() {
-
-			if ( ! is_admin() ||
-			! current_user_can( 'manage_options' ) ||
-			! isset( $_GET['_wpnonce'] ) ||
-			! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), 'ucmm-review-nonce' ) ||
-			! isset( $_GET['ucmm_review_dismiss'] ) ) :
-
-				return;
-			endif;
-
-			add_site_option( 'ucmm_review_dismiss', 'yes' );
-		}
-
-		/**
-		 * Set time to current so review notice will popup after 14 days
-		 *
-		 * @since 1.0.1
-		 */
-		function ucmm_review_pending() {
-
-			if ( ! is_admin() ||
-			! current_user_can( 'manage_options' ) ||
-			! isset( $_GET['_wpnonce'] ) ||
-			! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), 'ucmm-review-nonce' ) ||
-			! isset( $_GET['ucmm_review_later'] ) ) :
-
-				return;
-		  endif;
-
-			// Reset Time to current time.
-			update_site_option( 'ucmm_active_time', time() );
-		}
-
-		/**
-		 * Review notice message
-		 *
-		 * @since  1.0.11
-		 */
-		public function ucmm_review_notice_message() {
-
-			$scheme      = ( parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY ) ) ? '&' : '?';
-			$url         = $_SERVER['REQUEST_URI'] . $scheme . 'ucmm_review_dismiss=yes';
-			$dismiss_url = wp_nonce_url( $url, 'ucmm-review-nonce' );
-
-			$_later_link = $_SERVER['REQUEST_URI'] . $scheme . 'ucmm_review_later=yes';
-			$later_url   = wp_nonce_url( $_later_link, 'ucmm-review-nonce' );
-
-			?>
-		  <div class="ucmm-review-notice">
-			  <div class="ucmm-review-thumbnail">
-				  <img src="<?php echo plugins_url( 'img/review-icon.png', __FILE__ ); ?>" alt="">
-			  </div>
-			  <div class="ucmm-review-text">
-				  <h3><?php _e( 'Leave A Review?', 'ucmm-wpbrigade' ); ?></h3>
-				  <p><?php _e( 'We hope you\'ve enjoyed using Under Construction & Maintenance Mode! Would you consider leaving us a review on WordPress.org?', 'ucmm-wpbrigade' ); ?></p>
-				  <ul class="ucmm-review-ul">
-			<li><a href="https://wordpress.org/support/view/plugin-reviews/under-construction-maintenance-mode?rate=5#postform" target="_blank"><span class="dashicons dashicons-external"></span><?php _e( 'Sure! I\'d love to!', 'ucmm-wpbrigade' ); ?></a></li>
-			<li><a href="<?php echo $dismiss_url; ?>"><span class="dashicons dashicons-smiley"></span><?php _e( 'I\'ve already left a review', 'ucmm-wpbrigade' ); ?></a></li>
-			<li><a href="<?php echo $later_url; ?>"><span class="dashicons dashicons-calendar-alt"></span><?php _e( 'Maybe Later', 'ucmm-wpbrigade' ); ?></a></li>
-			<li><a href="<?php echo $dismiss_url; ?>"><span class="dashicons dashicons-dismiss"></span><?php _e( 'Never show again', 'ucmm-wpbrigade' ); ?></a></li></ul>
-			  </div>
-		  </div>
-			<?php
 		}
 
 		public function ucmm_mc_api_function() {
@@ -386,25 +313,19 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			wp_die();
 		}
 
-		/**
-		 * Add deactivate modal layout.
-		 */
-		public function ucmm_add_deactive_modal() {
-			global $pagenow;
+		public function ucmm_deactivate() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( 'No cheating, huh!' );
+				}
 
-			if ( 'plugins.php' !== $pagenow ) {
-				return;
-			}
-
-			include UCMM_WPBRIGADE_DIR_PATH . 'includes/deactivate_modal.php';
-		}
-
-		function ucmm_deactivate() {
+			$plugin_slug = esc_html( $_POST['slug'] );
+			check_ajax_referer( 'security_' . $plugin_slug, 'security' );
 
 			$email         = get_option( 'admin_email' );
 			$_reason       = sanitize_text_field( wp_unslash( $_POST['reason'] ) );
 			$reason_detail = sanitize_text_field( wp_unslash( $_POST['reason_detail'] ) );
 			$reason        = '';
+
 
 			if ( '1' == $_reason ) {
 				$reason = 'I only needed the plugin for a short period';
@@ -487,7 +408,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			if ( $value == 'on' ) {
 				$argsParent = array(
 					'id'    => 'ucmm_top_menu',
-					'title' => 'Under Construction mode Enabled',
+					'title' => __( 'Under Construction mode Enabled', 'ucmm-wpbrigade' ),
 					'href'  => admin_url( '?page=ucmm_settings' ),
 					'meta'  => array( 'class' => 'ucmm_top_menu' ),
 

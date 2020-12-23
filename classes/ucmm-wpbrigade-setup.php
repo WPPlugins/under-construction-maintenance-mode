@@ -75,24 +75,29 @@ class UCMM_WPBrigade_Setting {
     function get_ucmm_settings_fields() {
 
       global $wp_roles;
-      $ucmm_wpbrigade_roles = array();
+			$ucmm_wpbrigade_roles = array();
+			$ucmm_staus_string = sprintf( __( 'Check the field to activate the maintenance mode.' , 'ucmm-wpbrigade' ) );
+			$ucmm_customizer_settings = get_option( 'ucmm_wpbrigade_customization' );
+				if( $ucmm_customizer_settings['ucmm_schedule_show_end_time'] ) {
+					$ucmm_staus_string .= sprintf( __( '%3$s%3$s Note: Scheduling maintenance from customizer is the primary setting. This option will not work if you have enabled the scheduled maintenance mode. %3$s If you want to use the default maintenance (this option), please deactivate the maintenance schedule from %1$s customizer%2$s and set this option again.', 'ucmm-wpbrigade' ), '<a href="' . admin_url( 'admin.php?page=under-construction-maintenance-mode' ) . '">', '</a>','<br>' , 'ucmm-wpbrigade' );
+				}
+
       foreach( $wp_roles->roles as $role => $val ) {
 
         $ucmm_wpbrigade_roles['ucmm-wpbrigade_role_'.$role] = $val['name'];
       }
-
       $settings_fields = array(
         'ucmm_wpbrigade_setting' => array(
             array(
                 'name'  => 'ucmm-status',
                 'label' => __( 'Activate:', 'ucmm-wpbrigade' ),
-                'desc'  => __( 'Check the field to activate the maintenance mode.', 'ucmm-wpbrigade' ),
-                'type'  => 'checkbox'
-            ),
+                'desc'  => $ucmm_staus_string,
+                'type'  => 'checkbox',
+						),
             array(
               'name'                => 'ucmm-enable',
-              'label'               => __( 'Disable Roles:', 'ucmm-wpbrigade' ),
-              'desc'                => __( 'Choose the roles to disable under construction mode on that', 'ucmm-wpbrigade' ),
+              'label'               => __( 'Disable Mode For:', 'ucmm-wpbrigade' ),
+              'desc'                => __( 'Choose the roles to disable under construction mode for ', 'ucmm-wpbrigade' ),
               'type'                => 'multicheck',
               // 'default'             => array( 'ucmm-wpbrigade_role_administrator' => 'Administrator'),
               'options'             => $ucmm_wpbrigade_roles

@@ -1,10 +1,11 @@
 === Under Construction, Coming Soon & Maintenance Mode ===
-Contributors: WPBrigade, hiddenpearls, AbdulWahab610
-Donate link: https://wpbrigade.com/
+Contributors: WPBrigade, hiddenpearls, AbdulWahab610, desideveloper
+Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link
+Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-link
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
-Requires at least: 3.0
-Tested up to: 5.4
-Stable tag: 1.0.6
+Requires at least: 5.0
+Tested up to: 5.6
+Stable tag: 1.1.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,6 +46,22 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.1.0 - 2020-12-15 =
+
+* Bug Fix: Redirect loop during live preview in customizer.
+* Bug Fix: Time schedule optmized.
+* Bug Fix: Deprecated function call removals.
+* Bug Fix: Page reload time.
+* Bug Fix:  Visitor is not able to see the site even if no/every role is selected.
+* New Feature: Heading and Subheading color modifications.
+* New Feature: Background image modifications.
+* New Feature: Automaticity after time scheduling.
+* Enhancement: Improved security checks and code optimization.
+* Enhancement: Improved UX experience.
+* Enhancement: Timezone settings is set by deafult to server's time setting.
+* Enhancement: Update social icons.
+* Enhancement: Improved user experience for social icons in customizer settings.
+* Compatibility: Compatible with WordPress 5.6
 
 = 1.0.6 - 2020-03-21 =
 
@@ -91,5 +108,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.0.6 =
-Upgrade Immediately - 5.4 Compatible and A whole set of NEW FEATURES for FREE :)
+= 1.1.0 =
+Upgrade Immediately - 5.6 Compatible and A whole set of NEW FEATURES for FREE :)

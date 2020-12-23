@@ -24,8 +24,6 @@ class Uccm_Logs_Info {
     
 		$active_theme    = wp_get_theme();
 
-		// var_dump( wp_get_theme()->get( 'Name' ) );
-		// var_dump( wp_get_theme() );
 		$html = '### Begin System Info ###' . "\n\n";
 
 		// Basic site info

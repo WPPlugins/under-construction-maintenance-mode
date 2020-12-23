@@ -14,9 +14,9 @@
       // $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").show();
       // $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").next().html("Select the List.");
     } else {
-      $("#ucmm_wpbrigade_mc_lists\\[ucmm-mc-api-key\\]").next().html("Mail Chimp Key.");
-      $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").hide();
-      $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").next().html("Please Enter the API Key to access the MailChimp List.");
+      // $("#ucmm_wpbrigade_mc_lists\\[ucmm-mc-api-key\\]").next().html("Mail Chimp Key.");
+      // $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").hide();
+      // $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").next().html("Please Enter the API Key to access the MailChimp List.");
     }
 
 
@@ -35,14 +35,13 @@
     },
     success : function( response ) {
 
-
     $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").show();
     $('#ucmm_wpbrigade_mc_lists\\[selectbox\\]').append( response );
     $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").next().html("Select the List.");
-    console.log(response);
+    // console.log(response);
     },
     error: function(xhr, textStatus, errorThrown){
-      console.log('Ajax Not Working');
+      // console.log('Ajax Not Working');
       mc_api.loader;
     }
   });

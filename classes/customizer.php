@@ -14,6 +14,7 @@ class UCMM_WPBrigade_Entities {
     add_action( 'customize_register', array( $this, 'customize_ucmm_wpbrigade' ) );
   }
 
+
   /**
   * Register plugin settings Panel in WP Customizer
   *
@@ -22,7 +23,48 @@ class UCMM_WPBrigade_Entities {
   */
   public function customize_ucmm_wpbrigade( $wp_customize ) {
 
-    //	=============================
+   //Select Sanitization
+
+    //select sanitization function
+    function ucmm_sanitize_select( $input, $setting ){
+
+      //input must be a slug: lowercase alphanumeric characters, dashes and underscores are allowed only
+      $input = sanitize_key($input);
+
+      //get the list of possible select options
+      $choices = $setting->manager->get_control( $setting->id )->choices;
+
+      //return input if valid or return default option
+      return ( array_key_exists( $input, $choices ) ? $input : $setting->default );
+
+  }
+
+    //file input sanitization function
+
+    function ucmm_sanitize_file( $file, $setting ) {
+
+    //allowed file types
+    $mimes = array(
+        'jpg|jpeg|jpe' => 'image/jpeg',
+        'gif'          => 'image/gif',
+        'png'          => 'image/png',
+    );
+
+    //check file type from file name
+    $file_ext = wp_check_filetype( $file, $mimes );
+
+    //if file has a valid mime type return it, otherwise return default
+    return ( $file_ext['ext'] ? $file : $setting->default );
+  }
+
+  //checkbox sanitization function
+  function sanitize_checkbox( $input ){
+
+    //returns true if checkbox is checked
+    // Boolean check.
+    return ( ( isset( $input ) && true == $input ) ? true : false );
+  }
+ //	=============================
     //	= Panel for UCMM WPBrigade  =
     //	=============================
     $wp_customize->add_panel( 'ucmm_wpbrigade_panel', array(
@@ -48,15 +90,17 @@ class UCMM_WPBrigade_Entities {
     array(
       'type'					=> 'option',
       'capability'		=> 'manage_options',
-      'transport'      => 'postMessage'
+      'transport'     => 'postMessage',
+      'sanitize_callback' => 'ucmm_sanitize_file',
     ) );
 
     $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'ucmm_wpbrigade_customization[ucmm_logo]', array(
-      'label'		 => __( 'Logo Image:', 'ucmm-wpbrigade' ),
-      'section'	 => 'ucmm_wpbrigade_logo_section',
+      'label'		  => __( 'Logo Image:', 'ucmm-wpbrigade' ),
+      'section'	  => 'ucmm_wpbrigade_logo_section',
       'priority'	=> 5,
       'settings'	=> 'ucmm_wpbrigade_customization[ucmm_logo]'
     ) ) );
+
 
     $logo_control = array( 'ucmm_logo_width', 'ucmm_logo_height', 'ucmm_logo_padding', 'ucmm_logo_hover', 'ucmm_logo_hover_title' );
     $logo_default = array( '100px', '100px', '200px', '', '' );
@@ -75,15 +119,15 @@ class UCMM_WPBrigade_Entities {
         'default'					=> $logo_default[$logo],
         'type'						=> 'option',
         'capability'			=> 'manage_options',
-        'transport'       => 'postMessage'
-      ));
+        'transport'       => 'postMessage',
+      ) );
 
       $wp_customize->add_control( $logo_control[$logo], array(
         'label'						 => $logo_label[$logo],
         'section'					 => 'ucmm_wpbrigade_logo_section',
         'priority'				 => 10,
         'settings'				 => "ucmm_wpbrigade_customization[{$logo_control[$logo]}]"
-      ));
+      ) );
 
       $logo++;
     endwhile;
@@ -97,19 +141,97 @@ class UCMM_WPBrigade_Entities {
       'priority'		 => 10,
       'panel'				 => 'ucmm_wpbrigade_panel',
     ) );
-  
+
    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[setting_background]', array(
       'default'        =>  UCMM_WPBRIGADE_DIR_URL . 'img/coming-soon.png',
       'type'					 => 'option',
       'capability'		 => 'manage_options',
-      'transport'      => 'postMessage'
+      'transport'      => 'postMessage',
+      'sanitize_callback' => 'ucmm_sanitize_file',
     ) );
 
     $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'ucmm_wpbrigade_customization[setting_background]', array(
       'label'		   => __( 'Background Image:', 'ucmm-wpbrigade' ),
       'section'	   => 'ucmm_wpbrigade_background_section',
-      'priority'	 => 15,
+      'priority'	 => 10,
       'settings'	 => 'ucmm_wpbrigade_customization[setting_background]',
+    ) ) );
+
+//Setting for background Cover
+    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[background_cover]', array(
+      'default'        => 'auto',
+      'type'					 => 'option',
+      'capability'		 => 'manage_options',
+      'transport'      => 'postMessage',
+      'sanitize_callback' => 'ucmm_sanitize_select',
+    ) );
+
+
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[background_cover]', array(
+      'settings'	 => 'ucmm_wpbrigade_customization[background_cover]',
+      'label'		   => __( 'Background Image Size:', 'ucmm-wpbrigade' ),
+      'section'	   => 'ucmm_wpbrigade_background_section',
+      'priority'	 => 11,
+      'type'			 => 'select',
+      'choices'					=> array(
+        'auto'					=> 'auto',
+        'cover'				  => 'cover',
+        'contain'			  => 'contain',
+        'initial'			  => 'initial',
+        'inherit'			  => 'inherit',    ),
+         ) ) ;
+
+        // settings for background Repeat
+    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[background_repeat]', array(
+      'default'        => 'no-repeat',
+      'type'					 => 'option',
+      'capability'		 => 'manage_options',
+      'transport'      => 'postMessage',
+      'sanitize_callback' => 'ucmm_sanitize_select',
+    ) );
+
+
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[background_repeat]', array(
+      'settings'	    => 'ucmm_wpbrigade_customization[background_repeat]',
+      'label'		      => __( 'Background Repeat:', 'ucmm-wpbrigade' ),
+      'section'	      => 'ucmm_wpbrigade_background_section',
+      'priority'	    => 11,
+      'type'					=> 'select',
+      'choices'				=> array(
+        'repeat'				=> 'repeat',
+        'repeat-x'			=> 'repeat-x',
+        'repeat-y'			=> 'repeat-y',
+        'no-repeat'		  => 'no-repeat',
+        'initial'			  => 'initial',
+        'inherit'			  => 'inherit',
+      ),
+    ) );
+
+    //Settings for Background Position
+    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[background_position]', array(
+      // 'default'        => 'center',
+      'type'					 => 'option',
+      'capability'		 => 'manage_options',
+      'transport'      => 'postMessage',
+      'sanitize_callback' => 'ucmm_sanitize_select',
+    ) );
+
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[background_position]', array(
+      'settings'	 => 'ucmm_wpbrigade_customization[background_position]',
+      'label'		   => __( 'Background Position:', 'ucmm-wpbrigade' ),
+      'section'	   => 'ucmm_wpbrigade_background_section',
+      'priority'	 => 11,
+      'type'			 => 'select',
+      'choices'		 => array(
+        'left'		 => 'left',
+        'center'	 => 'center',
+        'bottom'	 => 'bottom',
+        'top'		   => 'top',
+        'right'  	 => 'right',
+        'initial'	 => 'initial',
+        'inherit'	 => 'inherit',
+        'unset'		 => 'unset',
+
     ) ) );
 
     //	=============================
@@ -118,7 +240,7 @@ class UCMM_WPBrigade_Entities {
     $wp_customize->add_section( 'ucmm_wpbrigade_text_section', array(
       'title'				 => __( 'Text Section', 'ucmm-wpbrigade' ),
       'description'	 => '',
-      'priority'			=> 15,
+      'priority'		 => 15,
       'panel'				 => 'ucmm_wpbrigade_panel',
     ) );
 
@@ -126,30 +248,72 @@ class UCMM_WPBrigade_Entities {
       'default'				=> __("UNDER CONSTRUCTION", 'ucmm-wpbrigade'),
       'type'					=> 'option',
       'capability'		=> 'manage_options',
-      'transport'     => 'postMessage'
+      'transport'     => 'postMessage',
+      'sanitize_callback' => 'sanitize_text_field',
     ) );
 
     $wp_customize->add_control( 'ucmm_wpbrigade_customization[header_text]', array(
-      'label'						 => __('Header Text', 'ucmm-wpbrigade'),
+      'label'						 => __( 'Header Text', 'ucmm-wpbrigade'),
       'section'					 => 'ucmm_wpbrigade_text_section',
-      'priority'					=> 5,
+      'priority'				 => 5,
       'settings'				 => "ucmm_wpbrigade_customization[header_text]"
     ) );
 
     $wp_customize->add_setting( "ucmm_wpbrigade_customization[footer_text]", array(
-      'default'				=> __( 'We are working hard to bring you new experience', 'ucmm-wpbrigade' ),
+      'default'				=> __( 'We are working hard to bring you new experience!', 'ucmm-wpbrigade' ),
       'type'					=> 'option',
       'capability'		=> 'manage_options',
-      'transport'     => 'postMessage'
+      'transport'     => 'postMessage',
+      'sanitize_callback' => 'sanitize_text_field',
     ) );
 
     $wp_customize->add_control( 'ucmm_wpbrigade_customization[footer_text]', array(
-      'label'						 => __('Footer Text', 'ucmm-wpbrigade'),
+      'label'						 => __( 'Subheading Text', 'ucmm-wpbrigade'),
       'section'					 => 'ucmm_wpbrigade_text_section',
       'priority'				 => 10,
       'settings'				 => "ucmm_wpbrigade_customization[footer_text]"
     ) );
 
+
+    //Text styling in version 1.0.7
+    //	=============================
+    //	= Text Color Settings  =
+    //	=============================
+
+
+                                                //	= Header Text Color setting =
+
+    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_header_text_color]', array(
+     'default'				  	=> '#ffffff',
+      'type'					    => 'option',
+      'capability'		    => 'manage_options',
+      'transport'         => 'postMessage',
+      'sanitize_callback' => 'sanitize_hex_color' // validates 3 or 6 digit HTML hex color code.
+    ) );
+
+    $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'ucmm_wpbrigade_customization[ucmm_header_text_color]', array(
+      'label'		   => __( 'Header Text Color:', 'ucmm_wpbrigade' ),
+      'section'	   => 'ucmm_wpbrigade_text_section',
+      'priority'	 => 10,
+      'settings'	 => 'ucmm_wpbrigade_customization[ucmm_header_text_color]'
+    ) ) );
+
+                                               //	= Footer Text Color setting =
+
+    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_footer_text_color]', array(
+      'default'						=> '#ffffff',
+      'type'					    => 'option',
+      'capability'		    => 'manage_options',
+      'transport'         => 'postMessage',
+      'sanitize_callback' => 'sanitize_hex_color' // validates 3 or 6 digit HTML hex color code.
+    ) );
+
+    $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'ucmm_wpbrigade_customization[ucmm_footer_text_color]', array(
+      'label'		   => __( 'Subheading Text Color:', 'ucmm_wpbrigade' ),
+      'section'	   => 'ucmm_wpbrigade_text_section',
+      'priority'	 => 10,
+      'settings'	 => 'ucmm_wpbrigade_customization[ucmm_footer_text_color]'
+    ) ) );
     //	=============================
     //	= Section for Footer Love   =
     //	=============================
@@ -165,7 +329,8 @@ class UCMM_WPBrigade_Entities {
       'default'        => true,
       'type'           => 'option',
       'capability'		 => 'manage_options',
-      'transport'      => 'postMessage'
+      'transport'      => 'postMessage',
+      'sanitize_callback' => 'sanitize_checkbox'
     ) );
 
     $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_display_footer_text]', array(
@@ -174,6 +339,7 @@ class UCMM_WPBrigade_Entities {
       'section'	=> 'section_footer_love',
       'priority' => 5,
       'type'		 => 'checkbox',
+
     ) );
 
     //	=============================
@@ -181,7 +347,9 @@ class UCMM_WPBrigade_Entities {
     //	=============================
 
     $social_control = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
-    $social_default = array( "ucmm_facebook" => "https://www.facebook.com/", "ucmm_twitter" => "https://twitter.com/", "ucmm_linkedin" => "https://www.linkedin.com/");
+    $social_default = array( "ucmm_facebook" => "", "ucmm_twitter" => "", "ucmm_linkedin" => "",
+                             "ucmm_youtube" => "",  "ucmm_instagram" => "", "ucmm_linkedin" => "", "ucmm_codepen" => "",
+                             "ucmm_pinterest" => "");
     $social_label   = array(
       "ucmm_facebook"  => __( 'Facebook Link:', 'ucmm-wpbrigade' ),
       "ucmm_twitter"   => __( 'Twitter Link:', 'ucmm-wpbrigade' ),
@@ -192,14 +360,16 @@ class UCMM_WPBrigade_Entities {
       "ucmm_pinterest" => __( 'Pinterest Link:', 'ucmm-wpbrigade' ),
       "ucmm_codepen"   => __( 'Codepen Link:', 'ucmm-wpbrigade' )
     );
+    // $social_sanitizations = array( 'ucmm_facebook_sanitization', 'ucmm_twitter_sanitization', 'ucmm_linkedin_sanitization',
+    // 'ucmm_youtube_sanitization', 'ucmm_instagram_sanitization', 'ucmm_pinterest_sanitization', 'ucmm_codepen_sanitization')
 
     $wp_customize->add_section( 'ucmm_social_icon_section', array(
-      'title'				 => __( 'Add Social Icons', 'ucmm-wpbrigade' ),
+      'title'				 => __( 'Add Social Accounts', 'ucmm-wpbrigade' ),
       'priority'		 => 25,
       'panel'				 => 'ucmm_wpbrigade_panel',
     ) );
 
-  
+
   foreach( $social_control as $key => $social ):
 
       $wp_customize->add_setting(
@@ -207,15 +377,18 @@ class UCMM_WPBrigade_Entities {
         'default'					=> isset( $social_default[$social] ) ? $social_default[$social] : '' ,
         'type'						=> 'option',
         'capability'			=> 'manage_options',
-        // 'transport'       => 'postMessage'
+       'transport'        => 'postMessage',
+        'sanitization_callback' => esc_url_raw($social_default[$social]),
       ) );
 
       $wp_customize->add_control( $social, array(
-        'label'						 => $social_label[$social],
+				'label'						 => $social_label[$social],
         'section'					 => 'ucmm_social_icon_section',
-        // 'priority'				 => 10,
-        'settings'				 => "ucmm_wpbrigade_customization[{$social}]"
-      ));
+        'priority'				 => 10,
+				'settings'				 => "ucmm_wpbrigade_customization[{$social}]",
+				'input_attrs' => array(
+					'placeholder' => __( 'https://www.'.explode( 'ucmm_', $social)[1].'.com/Link', 'ucmm-wpbrigade' )),
+      ) );
 
 
   endforeach;
@@ -236,7 +409,8 @@ class UCMM_WPBrigade_Entities {
       //'default'         => "/* You can add your custom CSS here. */",
       'type'						=> 'option',
       'capability'			=> 'manage_options',
-      'transport'       => 'postMessage'
+      'transport'       => 'postMessage',
+      'sanitize_callback' => 'wp_strip_all_tags'
     ) );
 
     $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_custom_css]', array(
@@ -255,6 +429,7 @@ class UCMM_WPBrigade_Entities {
 
     $seo_control = array( 'ucmm_seo_title', 'ucmm_seo_description', 'ucmm_seo_url', 'ucmm_seo_sitename', 'ucmm_seo_admin', 'ucmm_seo_keywords' );
     $seo_default = array( "", "", get_bloginfo( 'url' ), get_bloginfo( 'name' ), "", "" );
+    $seo_sanitize = array( 'sanitize_text_field', 'sanitize_text_field', 'esc_url_raw', 'sanitize_text_field', 'sanitize_text_field', 'sanitize_text_field');
     $seo_label   = array(
       __( 'SEO Title:', 'ucmm-wpbrigade' ),
       __( 'SEO Description:', 'ucmm-wpbrigade' ),
@@ -281,14 +456,15 @@ class UCMM_WPBrigade_Entities {
         'default'					=> $seo_default[$seo],
         'type'						=> 'option',
         'capability'			=> 'manage_options',
-        'transport'       => 'postMessage'
+        'transport'       => 'postMessage',
+        'sanitize_callback' => $seo_sanitize[$seo],
       ) );
 
       $wp_customize->add_control( $seo_control[$seo], array(
         'label'						 => $seo_label[$seo],
         'section'					 => 'ucmm_seo_section',
         'settings'				 => "ucmm_wpbrigade_customization[{$seo_control[$seo]}]"
-      ));
+      ) );
 
       $seo++;
     endwhile;
@@ -306,10 +482,11 @@ class UCMM_WPBrigade_Entities {
     ) );
 
     $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_ga_tracking_code]', array(
-      //'default'         => "/* Google Analytics Tracking Code here. */",
-      'type'						=> 'option',
-      'capability'			=> 'manage_options',
-      'transport'       => 'postMessage'
+      //'default'        => "/* Google Analytics Tracking Code here. */",
+      'type'						 => 'option',
+      'capability'			 => 'manage_options',
+      'transport'        => 'postMessage',
+      'sanitize_callback'=> 'sanitize_text_field'
     ) );
 
     $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_ga_tracking_code]', array(
@@ -317,70 +494,93 @@ class UCMM_WPBrigade_Entities {
       'type'						 => 'textarea',
       'section'					 => 'ucmm_ga_tracking_section',
       'priority'				 => 5,
-      'input_attrs' => array(
-        'placeholder' => __( 'Google Analytics Tracking Code here.', 'ucmm-wpbrigade' ) ),
+      'input_attrs'      => array(
+        'placeholder'    => __( 'Google Analytics Tracking Code here.', 'ucmm-wpbrigade' ) ),
       'settings'				 => 'ucmm_wpbrigade_customization[ucmm_ga_tracking_code]'
     ) );
 
     //	===================================
     //	= Section for Start and End time	=
     //	===================================
-        
+$isset_time_zone = get_option( 'timezone_string');
+$time_warn = __( '' , 'ucmm-wpbrigade' );
+if($isset_time_zone == '') {
+$time_warn = sprintf( __( 'Please update your WordPress %1$s time Zone%2$s before making a maintenance schedule ', 'ucmm-wpbrigade' ), '<a href="' . admin_url( 'options-general.php' ) . '">', '</a>' , 'ucmm-wpbrigade' );
+}
     $wp_customize->add_section(
     'ucmm_schedule_section',
     array(
       'title'				 => __( 'UCMM Start and End schedule', 'ucmm-wpbrigade' ),
-      'description'	 => '',
-      'priority'		 => 50,
+      'priority'		 => 54,
       'panel'				 => 'ucmm_wpbrigade_panel',
     ) );
-		
-		 $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_schedule_start]', array(
-      //'default'         => " default value",
-      'type'						=> 'option',
-      'capability'			=> 'manage_options',
-      'transport'       => 'postMessage'
-    ) );
-    $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_schedule_start]', array(
-      'label'						 => __( 'Time to start maintenance mode', 'ucmm-wpbrigade' ),
-      'description'						 => __( 'WordPress Time Zone : '. get_option('timezone_string') , 'ucmm-wpbrigade' ),
-      'type'						 => 'datetime-local',
+    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_schedule_show_end_time]', array(
+      // 'default'          => " default value",
+      'type'						 => 'option',
+      'capability'			 => 'manage_options',
+      'transport'        => 'postMessage',
+      'sanitize_callback'=> 'sanitize_checkbox'
+
+		) );
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_schedule_show_end_time]', array(
+			'label'						 => __( 'Show Maintenance Schedule', 'ucmm-wpbrigade' ),
+			'description'			 => $time_warn,
+      'type'						 => 'checkbox',
       'section'					 => 'ucmm_schedule_section',
       'priority'				 => 5,
-      'settings'				 => 'ucmm_wpbrigade_customization[ucmm_schedule_start]'
+      'settings'				 => 'ucmm_wpbrigade_customization[ucmm_schedule_show_end_time]'
+    ) );
+
+		 $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_schedule_start]', array(
+      //'default'         => " default value",
+      'type'					  	=> 'option',
+      'capability'			  => 'manage_options',
+      'transport'         => 'postMessage',
+      'sanitize_callback' => 'sanitize_text_field'
+
+    ) );
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_schedule_start]', array(
+      'label'						  => __( 'Start Maintenance Mode From', 'ucmm-wpbrigade' ),
+      'description'				=> __( 'WordPress Time Zone : '. get_option( 'timezone_string') , 'ucmm-wpbrigade' ),
+      'type'						  => 'datetime-local',
+      'section'					  => 'ucmm_schedule_section',
+      'priority'				  => 5,
+      'settings'				  => 'ucmm_wpbrigade_customization[ucmm_schedule_start]'
 		) );
-		
+
 		$wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_schedule_end]', array(
       //'default'         => " default value",
-      'type'						=> 'option',
-      'capability'			=> 'manage_options',
-      'transport'       => 'postMessage'
+      'type'						  => 'option',
+      'capability'			  => 'manage_options',
+      'transport'         => 'postMessage',
+      'sanitize_callback' => 'sanitize_text_field'
     ) );
     $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_schedule_end]', array(
-			'label'						 => __( 'Time to end maintenance mode', 'ucmm-wpbrigade' ),
-			'description'						 => __( 'WordPress Time Zone : '. get_option('timezone_string') , 'ucmm-wpbrigade' ),
+			'label'						 => __( 'End Maintenance Mode At', 'ucmm-wpbrigade' ),
+			'description'			 => __( 'WordPress Time Zone : '. get_option( 'timezone_string') , 'ucmm-wpbrigade' ),
       'type'						 => 'datetime-local',
       'section'					 => 'ucmm_schedule_section',
       'priority'				 => 6,
       'settings'				 => 'ucmm_wpbrigade_customization[ucmm_schedule_end]'
-    ) );
+		) );
+		$wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_schedule_text_color]', array(
+			'default'					  => '#fff',
+      'type'					    => 'option',
+      'capability'		    => 'manage_options',
+      'transport'         => 'postMessage',
+      'sanitize_callback' => 'sanitize_hex_color' // validates 3 or 6 digit HTML hex color code.
 
-		$wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_schedule_show_end_time]', array(
-      //'default'         => " default value",
-      'type'						=> 'option',
-      'capability'			=> 'manage_options',
-      //'transport'       => 'postMessage'
     ) );
-    $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_schedule_show_end_time]', array(
-      'label'						 => __( 'Show end time', 'ucmm-wpbrigade' ),
-      'type'						 => 'checkbox',
+    $wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'ucmm_wpbrigade_customization[ucmm_schedule_text_color]', array(
+			'label'						 => __( 'Color', 'ucmm-wpbrigade' ),
+			'description'			 => __( '"Time Counter" and "Redirect Message"', 'ucmm-wpbrigade' ),
       'section'					 => 'ucmm_schedule_section',
       'priority'				 => 7,
-      'settings'				 => 'ucmm_wpbrigade_customization[ucmm_schedule_show_end_time]'
-    ) );
+      'settings'				 => 'ucmm_wpbrigade_customization[ucmm_schedule_text_color]'
+    ) ) );
 
 
   }
- 
+
 }
 ?>

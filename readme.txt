@@ -5,7 +5,7 @@ Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=d
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 5.0
 Tested up to: 5.6
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -45,6 +45,10 @@ This section describes how to install the plugin and get it working.
 
 
 == Changelog ==
+
+= 1.1.1 - 2020-12-23 =
+* Bug Fix: fatal error, missed file is uploaded.
+* Compatibility: Compatible with WordPress 5.6
 
 = 1.1.0 - 2020-12-15 =
 
@@ -108,5 +112,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.1.0 =
+= 1.1.1 =
 Upgrade Immediately - 5.6 Compatible and A whole set of NEW FEATURES for FREE :)

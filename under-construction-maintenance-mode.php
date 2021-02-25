@@ -3,7 +3,7 @@
  * Plugin Name: Under Construction & Maintenance Mode
  * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/
  * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/
  * Requires at least: 4.0
@@ -27,7 +27,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '1.1.1';
+		public $version = '1.1.2';
 
 		/**
 		 * @var array
@@ -189,7 +189,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 	//schedule enabled and time set
 	function check_schedule() {
 		$ucmm_customizer_settings = get_option( 'ucmm_wpbrigade_customization' );
-		$is_schedule_checked			= $ucmm_customizer_settings['ucmm_schedule_show_end_time'];
+		$is_schedule_checked			= isset( $ucmm_customizer_settings['ucmm_schedule_show_end_time'] ) ? $ucmm_customizer_settings['ucmm_schedule_show_end_time'] : false;
 
 		//if schedule is checked and time is remaining
 		if( $is_schedule_checked ) {

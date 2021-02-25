@@ -21,31 +21,31 @@
 
 
   });
-  $(document).on( 'click', "#ucmm-mc-api", function(e) {
+//   $(document).on( 'click', "#ucmm-mc-api", function(e) {
 
-  // getting the value.
-  var apiKey = $("#ucmm_wpbrigade_mc_lists\\[ucmm-mc-api-key\\]").val();
-  e.preventDefault();
-  $.ajax({
-    url : mc_api.ajaxurl,
-    type : 'post',
-    data : 'apiKey=' + apiKey + '&action=ucmm_mc_api',
-    beforeSend: function() {
-      $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").next().append('<img src="' + mc_api.loader + '">');
-    },
-    success : function( response ) {
+//   // getting the value.
+//   var apiKey = $("#ucmm_wpbrigade_mc_lists\\[ucmm-mc-api-key\\]").val();
+//   e.preventDefault();
+//   $.ajax({
+//     url : mc_api.ajaxurl,
+//     type : 'post',
+//     data : 'apiKey=' + apiKey + '&action=ucmm_mc_api',
+//     beforeSend: function() {
+//       $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").next().append('<img src="' + mc_api.loader + '">');
+//     },
+//     success : function( response ) {
 
-    $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").show();
-    $('#ucmm_wpbrigade_mc_lists\\[selectbox\\]').append( response );
-    $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").next().html("Select the List.");
-    // console.log(response);
-    },
-    error: function(xhr, textStatus, errorThrown){
-      // console.log('Ajax Not Working');
-      mc_api.loader;
-    }
-  });
-  });
+//     $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").show();
+//     $('#ucmm_wpbrigade_mc_lists\\[selectbox\\]').append( response );
+//     $("#ucmm_wpbrigade_mc_lists\\[selectbox\\]").next().html("Select the List.");
+//     // console.log(response);
+//     },
+//     error: function(xhr, textStatus, errorThrown){
+//       // console.log('Ajax Not Working');
+//       mc_api.loader;
+//     }
+//   });
+//   });
 
   /** Help file download script **/
 

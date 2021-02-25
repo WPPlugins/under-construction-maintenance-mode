@@ -78,7 +78,8 @@ class UCMM_WPBrigade_Setting {
 			$ucmm_wpbrigade_roles = array();
 			$ucmm_staus_string = sprintf( __( 'Check the field to activate the maintenance mode.' , 'ucmm-wpbrigade' ) );
 			$ucmm_customizer_settings = get_option( 'ucmm_wpbrigade_customization' );
-				if( $ucmm_customizer_settings['ucmm_schedule_show_end_time'] ) {
+			$ucmm_customizer_enable = isset( $ucmm_customizer_settings['ucmm_schedule_show_end_time'] ) ? $ucmm_customizer_settings['ucmm_schedule_show_end_time'] : false;
+				if( $ucmm_customizer_enable ) {
 					$ucmm_staus_string .= sprintf( __( '%3$s%3$s Note: Scheduling maintenance from customizer is the primary setting. This option will not work if you have enabled the scheduled maintenance mode. %3$s If you want to use the default maintenance (this option), please deactivate the maintenance schedule from %1$s customizer%2$s and set this option again.', 'ucmm-wpbrigade' ), '<a href="' . admin_url( 'admin.php?page=under-construction-maintenance-mode' ) . '">', '</a>','<br>' , 'ucmm-wpbrigade' );
 				}
 

@@ -3,11 +3,10 @@
  * Plugin Name: Under Construction & Maintenance Mode
  * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/
  * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
- * Version: 1.1.2
+ * Version: 1.2.0
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/
  * Requires at least: 4.0
- * Tested up to: 5.6
  * Text Domain: ucmm-wpbrigade
  * Domain Path: /languages
  *
@@ -27,7 +26,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '1.1.2';
+		public $version = '1.2.0';
 
 		/**
 		 * @var array

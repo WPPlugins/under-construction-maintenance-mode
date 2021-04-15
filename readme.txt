@@ -4,8 +4,8 @@ Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=author-url-lin
 Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-link
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 5.0
-Tested up to: 5.6
-Stable tag: 1.1.2
+Tested up to: 5.7
+Stable tag: 1.2.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -46,6 +46,13 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.2.0 - 2021-04-01 =
+* Bug Fix: Default heading and subheading text on UCMM page (can remove now).
+* Enhancement: Added a filter `ucmm_redirect_message` to change the redirect message upon redirect.
+* Enhancement: code optimization.
+* Compatibility: Compatible with PHP 8.0
+* Compatibility: Compatible with WordPress 5.7
+
 = 1.1.2 - 2021-02-25 =
 * Bug Fix: Remove PHP warning.
 * Bug Fix: Security Vulnerability fix.
@@ -62,7 +69,7 @@ This section describes how to install the plugin and get it working.
 * Bug Fix: Time schedule optmized.
 * Bug Fix: Deprecated function call removals.
 * Bug Fix: Page reload time.
-* Bug Fix:  Visitor is not able to see the site even if no/every role is selected.
+* Bug Fix: Visitor is not able to see the site even if no/every role is selected.
 * New Feature: Heading and Subheading color modifications.
 * New Feature: Background image modifications.
 * New Feature: Automaticity after time scheduling.
@@ -118,5 +125,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.1.2 =
-Upgrade Immediately - Security fix.
+= 1.2.0 =
+Upgrade Immediately

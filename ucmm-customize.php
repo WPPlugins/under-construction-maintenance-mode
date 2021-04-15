@@ -241,19 +241,20 @@ foreach ( $social_network as $key => $value ) {
 
 		<h1>
 		<?php
-		if ( $ucmm_header ) {
+		if ( isset( $ucmm_header ) ) {
 			echo $ucmm_header;
-		} else {
+		} else{
 			echo __( 'UNDER CONSTRUCTION', 'ucmm-wpbrigade' );
 		}
 		?>
 		</h1>
 		<h2>
 		<?php
-		if ( $ucmm_footer ) {
+		if ( isset( $ucmm_footer ) ) {
 			echo $ucmm_footer;
-		} else {
+		} else{
 			echo __( 'We are working hard to bring you new experience!', 'ucmm-wpbrigade' );
+
 		}
 		?>
 		 </h2>
@@ -350,15 +351,24 @@ var x = setInterval(function() {
 
   // If the count down is finished, write some text
   if (distance < 0) {
+
 	clearInterval(x);
-	document.querySelector('.ucmm_schedule_time').innerHTML = 
-	"<?php 
+
+	document.querySelector('.ucmm_schedule_time').innerHTML = "<?php 
+
+		// Filter to change the message to be shown on redirection.
 		if ( ! is_customize_preview() ) {
-			esc_html_e( 'Website is now LIVE! will be redirected to homepage shortly. If not, please refresh the page.', 'ucmm-wpbrigade' );
-			
-		} else{
-			esc_html_e( 'Maintenance schedule has been expired. Please update the time or turn if off. ', 'ucmm-wpbrigade' );
-			}
+			$redirect_message = __( 'Website is now LIVE! will be redirected to homepage shortly. If not, please refresh the page.', 'ucmm-wpbrigade' );
+		} else {
+			$redirect_message = __( 'Maintenance schedule has been expired. Please update the time or turn if off. ', 'ucmm-wpbrigade' );
+		}
+
+		// Filter to change the redirection and customizer message.
+		$redirect_message = apply_filters( 'ucmm_redirect_message', $redirect_message );
+
+		// Show the redirection or customizer message accordingly. 
+		esc_html_e( $redirect_message );
+	
 	?>";
 	if( distance == -1000 ) {
 		//Redirect after 3 seconds

@@ -5,7 +5,14 @@
  */
 $ucmm_wpbrigade_array = (array) get_option( 'ucmm_wpbrigade_customization' );
 
-
+/**
+ * If a certain value exists in the settings array, return the value 
+ *
+ * @param [string] $ucmm_key
+ * @param [array] $ucmm_wpbrigade_array
+ * 
+ * @return void
+ */
 function ucmm_wpbrigade_option_key( $ucmm_key, $ucmm_wpbrigade_array ) {
 
 	if ( array_key_exists( $ucmm_key, $ucmm_wpbrigade_array ) ) {
@@ -48,8 +55,8 @@ $ucmm_seo_keywords      = ucmm_wpbrigade_option_key( 'ucmm_seo_keywords', $ucmm_
 $ucmm_custom_css        = ucmm_wpbrigade_option_key( 'ucmm_custom_css', $ucmm_wpbrigade_array );
 $ucmm_ga_tracking_code  = ucmm_wpbrigade_option_key( 'ucmm_ga_tracking_code', $ucmm_wpbrigade_array );
 $ucmm_footer_love       = ucmm_wpbrigade_default_option_key( 'ucmm_display_footer_text', $ucmm_wpbrigade_array );
-$ucmm_schedule_end_time = ucmm_wpbrigade_default_option_key( 'ucmm_schedule_end', $ucmm_wpbrigade_array );
-$ucmm_show_end_time     = ucmm_wpbrigade_default_option_key( 'ucmm_schedule_show_end_time', $ucmm_wpbrigade_array );
+$ucmm_schedule_end_time = ucmm_wpbrigade_option_key( 'ucmm_schedule_end', $ucmm_wpbrigade_array );
+$ucmm_show_end_time     = ucmm_wpbrigade_option_key( 'ucmm_schedule_show_end_time', $ucmm_wpbrigade_array );
 $ucmm_time_text_color 	= ucmm_wpbrigade_option_key( 'ucmm_schedule_text_color', $ucmm_wpbrigade_array );
 $ucmm_header_text_color = ucmm_wpbrigade_option_key( 'ucmm_header_text_color', $ucmm_wpbrigade_array );
 $ucmm_footer_text_color = ucmm_wpbrigade_option_key( 'ucmm_footer_text_color', $ucmm_wpbrigade_array );

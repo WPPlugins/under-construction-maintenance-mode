@@ -4,8 +4,8 @@ Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=author-url-lin
 Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-link
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 5.0
-Tested up to: 5.7
-Stable tag: 1.2.0
+Tested up to: 5.8
+Stable tag: 1.2.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,7 +13,34 @@ Under Construction is a simple plugin for setting up Under Construction, Coming 
 
 == Description ==
 
-Under Construction, Maintenance Mode or Coming Soon landing page is needed when you are working hard to launch your website. This plugin helps you to post a message to your users while you can work behind the scenes.
+Under Construction, Coming Soon & Maintenance Mode plugin makes you create or set up Maintenance Mode Page, Coming Soon Page, or Under Construction Page for your upcoming new WordPress website.
+
+This Under Construction plugin is a simple & easy to use WordPress plugin and works with any WordPress theme and plugin.
+
+With this plugin, you can create a maintenance mode landing page without any coding skills. It’s a completely free WordPress plugin.
+
+**Features**
+
+* Can easily change or upload any background image.
+* You can easily disable the Under Construction for your different roles (Admin, Editor, Author, Subscriber, Customer, Shop Manager, or any other role).
+* You can easily upload the logo and set the Height and width of your Logo
+* Easily update the content of your page that includes Main header text and Subheading text, including text color.
+* You can also add social media icons and links to your landing page.
+* Can add custom CSS to customize the design of your landing page.
+* With UCMM you can easily apply SEO on your page that includes (SEO Title, Description, Keyword, SEO URL, SEO Site Name, and SEO Author name)
+* UCMM plugin also allows you to add the Google Analytics Tracking Code to your landing page for tracking.
+* You can also set your Maintenance mode starting and ending date with the UCMM plugin.
+* You can easily preview your page in the UCMM customizer before activation.
+* Page created with this plugin is fully mobile-friendly (responsive).
+
+
+**If you find our plugin useful, please leave a good rating/review and check our other plugins.**
+
+* [Analytify - Google Analytics Plugin](https://analytify.io/ref/73/?utm_source=ucmm-org&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade)
+* [LoginPress](https://loginpress.pro?utm_source=ucmm-org&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade) - For Custom login page and login page security
+* [Simple Social Buttons](https://simplesocialbuttons.com?utm_source=ucmm-org&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade) - Plugin for Social share buttons and social icons
+* [Related Posts Thumbnails Plugin](https://wordpress.org/plugins/related-posts-thumbnails/) - For related posts/products
+* [Under Construction, Coming Soon & Maintenance Mode](http://wpbrigade.com/recommend/maintenance-mode?utm_source=ucmm-org&amp;utm_medium=readme&amp;utm_campaign=pro-upgrade) - Plugin for Under construction & Coming soon page
 
 == Screenshots ==
 
@@ -21,6 +48,27 @@ Under Construction, Maintenance Mode or Coming Soon landing page is needed when 
 1. Under Construction by WPBrigade - [settings page](https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/)
 1. Under Construction by WPBrigade - [Edit page with WordPress Customizer](https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/)
 
+== Frequently Asked Questions ==
+
+= Is the Under Construction, Coming Soon & Maintenance Mode plugin compatible with all WordPress themes and plugins? =
+ 
+Yes, Under Construction, Coming Soon & Maintenance Mode plugin is compatible with all WordPress themes and plugins.
+ 
+= Can we track our Under construction or Maintenance mode page performance in Google Analytics? = 
+ 
+Yes, Under Construction, Coming Soon & Maintenance Mode plugin provides an option to insert the Google Analytics tracking in your landing page to track the performance of your page.
+ 
+= Can we set the starting and ending date with the time of our maintenance mode page? = 
+ 
+Yes, you can set your start and ending date with the time of your maintenance mode page.
+ 
+= Can we configure SEO of our maintenance or under construction mode page? = 
+ 
+Yes, you can easily configure SEO of your landing page that includes SEO Meta title, Meta Description, and Focus keyword.
+ 
+= Who can view the website while it's under construction or maintenance mode? =
+ 
+Only logged-in users can see the website while it’s under construction or maintenance mode, plus you can also disable different roles to view the website during the maintenance or under construction mode.
 
 == Installation ==
 
@@ -45,6 +93,10 @@ This section describes how to install the plugin and get it working.
 
 
 == Changelog ==
+
+= 1.2.1 - 2021-07-21 =
+* Bug Fix: Redirect message on a time zone settings.
+* Compatibility: Compatible with WordPress 5.8
 
 = 1.2.0 - 2021-04-01 =
 * Bug Fix: Default heading and subheading text on UCMM page (can remove now).
@@ -125,5 +177,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.2.0 =
+= 1.2.1 =
 Upgrade Immediately

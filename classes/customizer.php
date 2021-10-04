@@ -120,14 +120,19 @@ class UCMM_WPBrigade_Entities {
         'type'						=> 'option',
         'capability'			=> 'manage_options',
         'transport'       => 'postMessage',
+		'sanitize_callback' => 'sanitize_text_field',
+
       ) );
 
-      $wp_customize->add_control( $logo_control[$logo], array(
-        'label'						 => $logo_label[$logo],
-        'section'					 => 'ucmm_wpbrigade_logo_section',
-        'priority'				 => 10,
-        'settings'				 => "ucmm_wpbrigade_customization[{$logo_control[$logo]}]"
-      ) );
+	$wp_customize->add_control(
+		$logo_control[$logo],
+		array(
+			'label'             => $logo_label[$logo],
+			'section'           => 'ucmm_wpbrigade_logo_section',
+			'priority'          => 10,
+			'settings'          => "ucmm_wpbrigade_customization[{$logo_control[$logo]}]",
+		)
+	);
 
       $logo++;
     endwhile;
@@ -366,11 +371,11 @@ class UCMM_WPBrigade_Entities {
 
       $wp_customize->add_setting(
         "ucmm_wpbrigade_customization[$social]", array(
-        'default'				=> isset( $social_default[$social] ) ? $social_default[$social] : '' ,
+        // 'default'				=> isset( $social_default[$social] ) ? esc_url_raw( $social_default[$social] ) : '' ,
         'type'					=> 'option',
         'capability'			=> 'manage_options',
-       'transport'        		=> 'postMessage',
-        'sanitization_callback'	=> esc_url_raw($social_default[$social]),
+        'transport'        		=> 'postMessage',
+        'sanitize_callback'	    => 'esc_url_raw',
       ) );
 
       $wp_customize->add_control( $social, array(

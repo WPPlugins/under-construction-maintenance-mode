@@ -12,7 +12,7 @@ if ( ! class_exists( 'UCMM_Plugin_Meta' ) ) :
 			
       add_filter( 'plugin_row_meta', array( $this, '_row_meta'), 10, 2 );
       add_action( 'plugin_action_links', array( $this, '_action_links' ), 10, 2 );
-			add_action( 'admin_footer', array( $this, 'ucmm_add_deactive_modal' ) );
+			// add_action( 'admin_footer', array( $this, 'ucmm_add_deactive_modal' ) );
 			add_action( 'admin_init', array( $this, 'ucmm_review_notice' ) );
 		}
 
@@ -75,19 +75,19 @@ if ( ! class_exists( 'UCMM_Plugin_Meta' ) ) :
 			return $links;
 		}
 
-		/**
-		 * Add deactivate modal layout.
-		 * @since 1.0.1
-		 */
-		public function ucmm_add_deactive_modal() {
-			global $pagenow;
+		// /**
+		//  * Add deactivate modal layout.
+		//  * @since 1.0.1
+		//  */
+		// public function ucmm_add_deactive_modal() {
+		// 	global $pagenow;
 
-			if ( 'plugins.php' !== $pagenow ) {
-				return;
-			}
+		// 	if ( 'plugins.php' !== $pagenow ) {
+		// 		return;
+		// 	}
 
-			include UCMM_WPBRIGADE_DIR_PATH . 'includes/deactivate_modal.php';
-		}
+		// 	include UCMM_WPBRIGADE_DIR_PATH . 'includes/deactivate_modal.php';
+		// }
 
 		/**
 		 * Set time to current so review notice will popup after 14 days

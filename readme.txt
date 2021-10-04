@@ -5,7 +5,7 @@ Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=d
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 5.0
 Tested up to: 5.8
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -94,6 +94,9 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.3.1 - 2021-10-04 =
+* Bug Fix: library PHP warning fix.
+
 = 1.3.0 - 2021-10-04 =
 * Bug Fix: Apply sanitization on social links.
 * Bug Fix: Apply sanitization on logo controls.
@@ -181,5 +184,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.3.0 =
+= 1.3.1 =
 Upgrade Immediately

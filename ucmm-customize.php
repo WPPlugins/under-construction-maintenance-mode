@@ -28,6 +28,7 @@ function ucmm_wpbrigade_option_key( $ucmm_key, $ucmm_wpbrigade_array ) {
  * ucmm_wpbrigade_default_option_key
  *
  * @since 1.0.2
+ * @version 1.4.3
  */
 function ucmm_wpbrigade_default_option_key( $ucmm_key, $ucmm_wpbrigade_array, $default = true ) {
 
@@ -60,7 +61,7 @@ $ucmm_show_end_time     = ucmm_wpbrigade_option_key( 'ucmm_schedule_show_end_tim
 $ucmm_time_text_color 	= ucmm_wpbrigade_option_key( 'ucmm_schedule_text_color', $ucmm_wpbrigade_array );
 $ucmm_header_text_color = ucmm_wpbrigade_option_key( 'ucmm_header_text_color', $ucmm_wpbrigade_array );
 $ucmm_footer_text_color = ucmm_wpbrigade_option_key( 'ucmm_footer_text_color', $ucmm_wpbrigade_array );
-
+$ucmm_love_position     = ucmm_wpbrigade_option_key( 'ucmm_display_footer_text_position', $ucmm_wpbrigade_array );
 $social_network = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
 
 $social_links = array();
@@ -142,10 +143,12 @@ foreach ( $social_network as $key => $value ) {
 	.footer-love {
 		position: absolute;
 		color: #fff;
-		right: 0;
 		bottom: 0;
-		padding-right: 20px;
+		padding: 20px;
 		padding-bottom: 5px;
+		width: 100%;
+		box-sizing: border-box;
+		text-align: <?php echo isset( $ucmm_love_position ) ? sanitize_text_field( $ucmm_love_position ) : 'right'; ?>
 	}
 	.footer-love a{
 		text-decoration: none;

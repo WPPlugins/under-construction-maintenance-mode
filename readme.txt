@@ -4,8 +4,8 @@ Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=author-url-lin
 Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-link
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 5.0
-Tested up to: 6.2
-Stable tag: 1.4.2
+Tested up to: 6.3
+Stable tag: 1.5.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -93,6 +93,10 @@ This section describes how to install the plugin and get it working.
 
 
 == Changelog ==
+
+= 1.5.0 - 2023-10-25 =
+* Enhancement: Introduce a new control in customizer to change the footer link position.
+* Compatibility: Compatible with WordPress 6.3
 
 = 1.4.2 - 2023-04-03 =
 * Enhancement: Created the .pot file.
@@ -196,5 +200,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.4.2 =
+= 1.5.0 =
 Upgrade Immediately

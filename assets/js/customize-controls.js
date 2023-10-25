@@ -65,15 +65,30 @@
                 value.bind(function(newval) {
                     if (true == newval) {
                         $("#customize-preview iframe")
-                            .contents()
-                            .find(".footer-love")
-                            .show();
+						.contents()
+						.find(".footer-love")
+						.show();
+
+						$("#customize-control-ucmm_wpbrigade_customization-ucmm_display_footer_text_position").show();
                     } else {
                         $("#customize-preview iframe")
-                            .contents()
-                            .find(".footer-love")
-                            .hide();
+						.contents()
+						.find(".footer-love")
+						.hide();
+
+						$("#customize-control-ucmm_wpbrigade_customization-ucmm_display_footer_text_position").hide();
+
                     }
+                });
+            }
+        );
+		wp.customize(
+            "ucmm_wpbrigade_customization[ucmm_display_footer_text_position]",
+            function(value) {
+                value.bind(function(newval) {
+                        $("#customize-preview iframe")
+						.contents()
+						.find(".footer-love").css( 'text-align', newval );
                 });
             }
         );

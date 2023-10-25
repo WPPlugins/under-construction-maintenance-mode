@@ -347,6 +347,32 @@ class UCMM_WPBrigade_Entities {
 
     ) );
 
+	/**
+	 * Add the Love Position.
+	 *
+	 * @version 1.4.3
+	 * 
+	 */
+    $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_display_footer_text_position]', array(
+		'default'           => 'right',
+		'type'              => 'option',
+		'capability'        => 'manage_options',
+		'transport'         => 'postMessage',
+		'sanitize_callback' => 'ucmm_sanitize_select',
+	  ) );
+
+    $wp_customize->add_control( 'ucmm_wpbrigade_customization[ucmm_display_footer_text_position]', array(
+		'settings' => 'ucmm_wpbrigade_customization[ucmm_display_footer_text_position]',
+		'label'    => __( 'Position:', 'ucmm-wpbrigade' ),
+		'section'  => 'section_footer_love',
+		'priority' => 6,
+		'type'     => 'select',
+		'choices'  => array(
+			'right'  => __( 'Right', 'ucmm-wpbrigade' ),
+			'left'   => __( 'Left', 'ucmm-wpbrigade' ),
+			'center' => __( 'Center', 'ucmm-wpbrigade' ),
+		),
+	) ) ;
     //	=============================
     //	= Section for Social Links  =
     //	=============================

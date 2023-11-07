@@ -1,5 +1,6 @@
 /**
  * This file adds some LIVE preview to the Under Construction Maintenance Mode in WordPress Customizer.
+ * @version 1.5.1
  */
 (function($) {
     $(document).ready(function() {
@@ -23,7 +24,14 @@
         //
         // 	} );
         // } );
-        // header text h1
+
+		// Check if user has checked the option of footer text or not.
+		if ( !$('#customize-control-ucmm_wpbrigade_customization-ucmm_display_footer_text input').is(':checked') ) {
+			$('#customize-control-ucmm_wpbrigade_customization-ucmm_display_footer_text_position').hide();
+			$('#customize-control-ucmm_wpbrigade_customization-ucmm_love_text_color').hide();
+		}
+
+		// header text h1
         wp.customize("ucmm_wpbrigade_customization[header_text]", function(value) {
             value.bind(function(newval) {
                 if ("" != newval) {
@@ -41,7 +49,6 @@
         });
 
         // footer text h2
-
         wp.customize("ucmm_wpbrigade_customization[footer_text]", function(value) {
             value.bind(function(newval) {
                 if ("" != newval) {
@@ -70,13 +77,20 @@
 						.show();
 
 						$("#customize-control-ucmm_wpbrigade_customization-ucmm_display_footer_text_position").show();
+						$("#customize-control-ucmm_wpbrigade_customization-ucmm_love_text_color").show();
+
+						if ( $("#customize-preview iframe").contents().find(".footer-love").length == 0) {
+							$("#customize-preview iframe")
+							.contents()
+							.find("body").append( '<div class="footer-love">' + UCMM.customizer_strings[0] + '<a href="https://wordpress.org/plugins/under-construction-maintenance-mode/" target="_blank">' + UCMM.customizer_strings[1] + '</a></div>' );
+						}
                     } else {
                         $("#customize-preview iframe")
 						.contents()
 						.find(".footer-love")
 						.hide();
-
 						$("#customize-control-ucmm_wpbrigade_customization-ucmm_display_footer_text_position").hide();
+						$("#customize-control-ucmm_wpbrigade_customization-ucmm_love_text_color").hide();
 
                     }
                 });
@@ -92,6 +106,19 @@
                 });
             }
         );
+
+        // footer text "Love" color.
+		wp.customize("ucmm_wpbrigade_customization[ucmm_love_text_color]", function(value) {
+            value.bind(function(newval) {
+                if ('' !== newval) {
+                    $("#customize-preview iframe")
+					.contents()
+					.find(".footer-love, .footer-love a")
+					.css( 'color', newval );
+                }
+            });
+        });
+
         // change background image
         wp.customize("ucmm_wpbrigade_customization[setting_background]", function(
             value

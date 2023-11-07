@@ -3,7 +3,7 @@
  * Plugin Name: Under Construction & Maintenance Mode
  * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/?utm_source=ucmm-org&utm_medium=plugin-url-link
  * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
- * Version: 1.5.0
+ * Version: 1.5.1
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link
  * Requires at least: 4.0
@@ -26,7 +26,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '1.5.0';
+		public $version = '1.5.1';
 
 		/**
 		 * @var array
@@ -334,6 +334,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		 * Enqueue jQuery and use wp_localize_script.
 		 *
 		 * @since 1.0.4
+		 * @version 1.5.1
 		 */
 		function ucmm_customizer_js() {
 
@@ -346,6 +347,10 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 				array(
 					'url_path'  => plugin_dir_url( __FILE__ ),
 					'autoFocus' => ( isset( $_GET['customize'] ) && $_GET['customize'] == 'ucmm' ) ? true : false,
+					'customizer_strings' => array(
+						_x( 'Powered by: ', 'String for the "Show Some Love" footer text', 'ucmm-wpbrigade' ),
+						_x( 'WPBrigade', 'String for the "Show Some Love" footer text', 'ucmm-wpbrigade' ),
+					)
 				)
 			);
 		}
@@ -491,3 +496,4 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 endif;
 
 new UCMM_WPBrigade();
+?>

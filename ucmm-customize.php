@@ -28,7 +28,7 @@ function ucmm_wpbrigade_option_key( $ucmm_key, $ucmm_wpbrigade_array ) {
  * ucmm_wpbrigade_default_option_key
  *
  * @since 1.0.2
- * @version 1.4.3
+ * @version 1.5.0
  */
 function ucmm_wpbrigade_default_option_key( $ucmm_key, $ucmm_wpbrigade_array, $default = true ) {
 
@@ -62,6 +62,8 @@ $ucmm_time_text_color 	= ucmm_wpbrigade_option_key( 'ucmm_schedule_text_color', 
 $ucmm_header_text_color = ucmm_wpbrigade_option_key( 'ucmm_header_text_color', $ucmm_wpbrigade_array );
 $ucmm_footer_text_color = ucmm_wpbrigade_option_key( 'ucmm_footer_text_color', $ucmm_wpbrigade_array );
 $ucmm_love_position     = ucmm_wpbrigade_option_key( 'ucmm_display_footer_text_position', $ucmm_wpbrigade_array );
+$ucmm_love_text_color   = ucmm_wpbrigade_option_key( 'ucmm_love_text_color', $ucmm_wpbrigade_array );
+
 $social_network = array( 'ucmm_facebook', 'ucmm_twitter', 'ucmm_linkedin', 'ucmm_youtube', 'ucmm_instagram', 'ucmm_pinterest', 'ucmm_codepen' );
 
 $social_links = array();
@@ -183,14 +185,20 @@ foreach ( $social_network as $key => $value ) {
 		<?php if( empty( $ucmm_social_links['ucmm_facebook'] ) ) { ?>
 		display: none;
 		<?php } ?>
-
-
+	}
+	<?php if ( ! $ucmm_footer_love ) { ?>
+		#customize-control-ucmm_wpbrigade_customization-ucmm_display_footer_text_position {
+			display: none !important;
+		}
+	<?php } ?>
+	.footer-love, .footer-love a {
+		color: <?php echo isset( $ucmm_love_text_color ) ? sanitize_hex_color( $ucmm_love_text_color ) : '#fff' ?>
 	}
 	.ucmm-twitter-icon{
 		background: #1DA1F2;
-		<?php if( empty( $ucmm_social_links['ucmm_twitter'] ) ) {
-?>display: none
-<?php }?>
+		<?php if( empty( $ucmm_social_links['ucmm_twitter'] ) ) { ?>
+			display: none
+		<?php } ?>
 	}
 	.ucmm-linkedin-icon{
 		background: #2867B2;

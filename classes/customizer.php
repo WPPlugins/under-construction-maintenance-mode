@@ -350,8 +350,7 @@ class UCMM_WPBrigade_Entities {
 	/**
 	 * Add the Love Position.
 	 *
-	 * @version 1.4.3
-	 * 
+	 * @version 1.5.0
 	 */
     $wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_display_footer_text_position]', array(
 		'default'           => 'right',
@@ -373,6 +372,27 @@ class UCMM_WPBrigade_Entities {
 			'center' => __( 'Center', 'ucmm-wpbrigade' ),
 		),
 	) ) ;
+
+	/**
+	 * Add the Love text color option.
+	 *
+	 * @since 1.5.1
+	 */ 
+	$wp_customize->add_setting( 'ucmm_wpbrigade_customization[ucmm_love_text_color]', array(
+		'default'			=> '#ffffff',
+		'type'				=> 'option',
+		'capability'		=> 'manage_options',
+		'transport'         => 'postMessage',
+		'sanitize_callback' => 'sanitize_hex_color' // validates 3 or 6 digit HTML hex color code.
+	) );
+	
+	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'ucmm_wpbrigade_customization[ucmm_love_text_color]', array(
+		'label'		 => __( 'Text Color:', 'ucmm_wpbrigade' ),
+		'section'	 => 'section_footer_love',
+		'priority'	 => 10,
+		'settings'	 => 'ucmm_wpbrigade_customization[ucmm_love_text_color]'
+	) ) );
+	
     //	=============================
     //	= Section for Social Links  =
     //	=============================

@@ -82,7 +82,7 @@
 						if ( $("#customize-preview iframe").contents().find(".footer-love").length == 0) {
 							$("#customize-preview iframe")
 							.contents()
-							.find("body").append( '<div class="footer-love">' + UCMM.customizer_strings[0] + '<a href="https://wordpress.org/plugins/under-construction-maintenance-mode/" target="_blank">' + UCMM.customizer_strings[1] + '</a></div>' );
+							.find("body").append( '<div class="footer-love">' + UCMM.customizer_strings[0] + '<a href="https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/" target="_blank">' + UCMM.customizer_strings[1] + '</a></div>' );
 						}
                     } else {
                         $("#customize-preview iframe")

@@ -4,8 +4,8 @@ Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=author-url-lin
 Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-link
 Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
 Requires at least: 5.0
-Tested up to: 6.4
-Stable tag: 1.5.1
+Tested up to: 6.6
+Stable tag: 1.5.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -94,6 +94,12 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 1.5.2 - 2024-07-30 =
+* BugFix: Update the Google Analytics sanitization function.
+* Enhancement: Update the plugin link in footer.
+* Compatibility: Compatible with WordPress 6.6
+* Compatibility: Compatible with PHP 8.2
+
 = 1.5.1 - 2023-11-07 =
 * Enhancement: Introducing a new control in customizer to change the footer text color.
 * Compatibility: Compatible with WordPress 6.4
@@ -115,40 +121,40 @@ This section describes how to install the plugin and get it working.
 * Compatibility: Compatible with WordPress 6.1
 
 = 1.3.1 - 2021-10-04 =
-* Bug Fix: PHP warning fix.
+* BugFix: PHP warning fix.
 
 = 1.3.0 - 2021-10-04 =
-* Bug Fix: Apply sanitization on social links.
-* Bug Fix: Apply sanitization on logo controls.
+* BugFix: Apply sanitization on social links.
+* BugFix: Apply sanitization on logo controls.
 
 = 1.2.1 - 2021-07-21 =
-* Bug Fix: Redirect message on a time zone settings.
+* BugFix: Redirect message on a time zone settings.
 * Compatibility: Compatible with WordPress 5.8
 
 = 1.2.0 - 2021-04-01 =
-* Bug Fix: Default heading and subheading text on UCMM page (can remove now).
+* BugFix: Default heading and subheading text on UCMM page (can remove now).
 * Enhancement: Added a filter `ucmm_redirect_message` to change the redirect message upon redirect.
 * Enhancement: code optimization.
 * Compatibility: Compatible with PHP 8.0
 * Compatibility: Compatible with WordPress 5.7
 
 = 1.1.2 - 2021-02-25 =
-* Bug Fix: Remove PHP warning.
-* Bug Fix: Security Vulnerability fix.
+* BugFix: Remove PHP warning.
+* BugFix: Security Vulnerability fix.
 * Enhancement: Improved security checks and code optimization.
 * Compatibility: Compatible with WordPress 5.6
 
 = 1.1.1 - 2020-12-23 =
-* Bug Fix: fatal error, missed file is uploaded.
+* BugFix: fatal error, missed file is uploaded.
 * Compatibility: Compatible with WordPress 5.6
 
 = 1.1.0 - 2020-12-15 =
 
-* Bug Fix: Redirect loop during live preview in customizer.
-* Bug Fix: Time schedule optmized.
-* Bug Fix: Deprecated function call removals.
-* Bug Fix: Page reload time.
-* Bug Fix: Visitor is not able to see the site even if no/every role is selected.
+* BugFix: Redirect loop during live preview in customizer.
+* BugFix: Time schedule optmized.
+* BugFix: Deprecated function call removals.
+* BugFix: Page reload time.
+* BugFix: Visitor is not able to see the site even if no/every role is selected.
 * New Feature: Heading and Subheading color modifications.
 * New Feature: Background image modifications.
 * New Feature: Automaticity after time scheduling.
@@ -179,7 +185,7 @@ This section describes how to install the plugin and get it working.
 * Enhancement: Background Image Live Change in Customizer.
 * Enhancement: Custom CSS Live Change in Customizer.
 * Enhancement: Placeholder added for Google Analytics and Custom CSS control.
-* Bug Fix: Deprecated function call on  line number  105.
+* BugFix: Deprecated function call on  line number  105.
 
 
 = 1.0.3 =
@@ -204,5 +210,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.5.1 =
+= 1.5.2 =
 Upgrade Immediately

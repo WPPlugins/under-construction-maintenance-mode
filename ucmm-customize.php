@@ -331,7 +331,7 @@ foreach ( $social_network as $key => $value ) {
 
 	<?php if ( $ucmm_footer_love ) : ?>
 		<div class="footer-love">
-			<?php _e( 'Powered by:', 'ucmm-wpbrigade' ); ?> <a href="https://wordpress.org/plugins/under-construction-maintenance-mode/" target="_blank">WPBrigade</a>
+			<?php _e( 'Powered by:', 'ucmm-wpbrigade' ); ?> <a href="https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/" target="_blank">WPBrigade</a>
 		</div>
 	<?php endif; ?>
 

@@ -3,7 +3,7 @@
  * Plugin Name: Under Construction & Maintenance Mode
  * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/?utm_source=ucmm-org&utm_medium=plugin-url-link
  * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
- * Version: 1.5.2
+ * Version: 1.5.3
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link
  * Requires at least: 4.0
@@ -19,6 +19,44 @@
  *UnderConstruction main class.
  */
 
+ 
+    if ( ! function_exists( 'ucmm_wpb50659630' ) ) {
+        // Create a helper function for easy SDK access.
+        function ucmm_wpb50659630() {
+            global $ucmm_wpb50659630;
+
+            if ( ! isset( $ucmm_wpb50659630 ) ) {
+                // Include Telemetry SDK.
+                require_once dirname(__FILE__) . '/lib/wpb-sdk/start.php';
+
+                $ucmm_wpb50659630 = wpb_dynamic_init([
+                    'id'                  => '1',
+                    'slug'                => 'under-construction-maintenance-mode',
+                    'type'                => 'plugin',
+                    'public_key'          => '1|4aOA8EuyIN4pi2miMvC23LLpnHbBZFNki9R9pVmwd673d3c8',
+                    'secret_key'          => 'sk_b36c525848fee035',
+                    'is_premium'          => false,
+                    'has_addons'          => false,
+                    'has_paid_plans'      => false,
+                    'menu'                => [
+                        'slug'           => 'under-construction-maintenance-mode',
+                        'account'        => false,
+                        'support'        => false,
+                    ],
+                    'settings'           => [ 'ucmm_wpbrigade_setting' => '' , 'ucmm_wpbrigade_customization' => '' ],
+                ]);
+            }
+
+            return $ucmm_wpb50659630;
+        }
+
+        // Init Telemetry.
+        ucmm_wpb50659630();
+        // Signal that SDK was initiated.
+        do_action( 'ucmm_wpb50659630_loaded' );
+    }
+    
+
 if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 
 	class UCMM_WPBrigade {
@@ -26,7 +64,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '1.5.2';
+		public $version = '1.5.3';
 
 		/**
 		 * @var array
@@ -92,18 +130,6 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			new UCMM_WPBrigade_Setting();
 			include_once UCMM_WPBRIGADE_DIR_PATH . 'classes/plugin-meta.php';
 
-			include_once UCMM_WPBRIGADE_DIR_PATH . 'lib/wpb-sdk/init.php';
-			new WPB_SDK\Logger( array(
-				'name'	=> 'Under Construction & Maintenance Mode',
-				'slug'	=> 'under-construction-maintenance-mode',
-				'path'	=> __FILE__,
-				'version'	=> UCMM_WPBRIGADE_VERSION,
-				'license'	=> '',
-				'settings'	=> array(
-					'ucmm_wpbrigade_setting'		=> false,
-					'ucmm_wpbrigade_customization'	=> false
-				),
-			) );
 		}
 
 		/**

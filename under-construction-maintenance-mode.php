@@ -3,7 +3,7 @@
  * Plugin Name: Under Construction & Maintenance Mode
  * Plugin URI: https://wpbrigade.com/wordpress/plugins/under-construction-maintenance-mode/?utm_source=ucmm-org&utm_medium=plugin-url-link
  * Description: This plugin will Display an Under Construction, Maintenance Mode or Coming Soon landing Page that takes 5 seconds to setup, while you're doing maintenance work on your site.
- * Version: 1.5.3
+ * Version: 2.0.0
  * Author: WPBrigade
  * Author URI: https://www.WPBrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link
  * Requires at least: 4.0
@@ -64,7 +64,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 		/**
 		 * @var string
 		 */
-		public $version = '1.5.3';
+		public $version = '2.0.0';
 
 		/**
 		 * @var array
@@ -113,6 +113,7 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			add_action( 'admin_enqueue_scripts', array( $this, 'ucmm_admin_scripts' ) );
 			add_action( 'wp', array( $this, 'ucmm_parse_request' ), 10, 1 ); 
 			add_action( 'admin_menu', array( $this, 'ucmm_callback_url' ), 99 );
+
 			// add_action( 'wp_ajax_ucmm_deactivate', array( $this, 'ucmm_deactivate' ) );
 			add_action( 'customize_controls_enqueue_scripts', array( $this, 'ucmm_customizer_js' ) );
 			add_action( 'wp_ajax_ucmm_mc_api', array( $this, 'ucmm_mc_api_function' ) );
@@ -120,6 +121,137 @@ if ( ! class_exists( 'UCMM_WPBrigade' ) ) :
 			add_action( 'admin_bar_menu', array( $this, 'ucmm_admin_top_menu' ), 100 );
 			add_action( 'admin_footer', array( $this, 'ucmm_admin_css' ), 11 );
 
+			add_action( 'admin_init', array( $this, 'redirect_optin' ) );
+			add_action( 'admin_footer', array( $this, 'add_deactivate_modal' ) );
+			add_action('admin_menu', array($this, 'register_ucmm_optin_page'));
+			add_action( 'wp_ajax_ucmm_optout_yes', array( $this, 'optout_yes' ) );
+
+		}
+
+		/**
+		 * Summary of register_ucmm_optin_page
+		 * @since 1.5.4
+		 */
+		function register_ucmm_optin_page()
+		{
+			add_submenu_page( 'under-construction-maintenance-mode', __('Activate', 'under-construction-maintenance-mode'), __('Activate', 'under-construction-maintenance-mode'),'manage_options', 'ucmm-optin', array($this, 'ucmm_render_optin_page'));
+
+		}
+
+		/**
+		 * Summary of ucmm_render_optin_page
+		 * @since 1.5.4
+		 */
+		function ucmm_render_optin_page() {
+			include plugin_dir_path(__FILE__) . 'includes/ucmm_optin_form.php';
+		}
+		
+		/**
+		 * Summary of add_deactivate_modal
+		 * @since 1.5.4
+		 */
+		function add_deactivate_modal() {
+			global $pagenow;
+
+			if ( 'plugins.php' !== $pagenow ) {
+				return;
+			}
+
+			include plugin_dir_path(__FILE__) . 'includes/ucmm_optout_form.php';
+		}
+
+		/**
+		 * Summary of add_deactivate_modal
+		 * @since 1.5.4
+		 */
+		function optout_yes() {
+
+			if( ! current_user_can( 'manage_options' ) || ! check_ajax_referer( 'ucmm-optout-nonce', 'optout_nonce' ) ){
+				wp_die( '<p>' . __( 'Sorry, you are not allowed to edit this item.' ) . '</p>', 403 );
+			}
+
+            // Get the current option and decode it as an associative array
+            $sdk_data = json_decode(get_option('wpb_sdk_under-construction-maintenance-mode'), true);
+
+            // If there is no current option, initialize an empty array
+            if (!$sdk_data) {
+                $sdk_data = array();
+            }
+
+            $setting_name = $_POST['setting_name'];  // e.g., communication, diagnostic_info, extensions
+            $setting_value = $_POST['setting_value'];  // The new value to be updated
+
+            // Update the specific setting in the array
+            $sdk_data[$setting_name] = $setting_value;
+
+            // Encode the array back into a JSON string and update the option
+            update_option('wpb_sdk_under-construction-maintenance-mode', json_encode($sdk_data));
+
+			wp_die();
+		}
+
+		/**
+		 * Summary of redirect_optin
+		 * @since 1.5.4
+		 */
+		function redirect_optin() {
+
+			/**
+			 * Fix the Broken Access Control (BAC) security fix.
+			 *
+			 * @since 1.6.3
+			 */
+			if ( current_user_can( 'manage_options' ) ) {
+				if ( isset( $_POST['ucmm-submit-optout'] ) ) {
+					if ( ! wp_verify_nonce( sanitize_text_field( $_POST['ucmm_submit_optin_nonce'] ), 'ucmm_submit_optin_nonce' ) ) {
+						return;
+					}
+					update_option( '_ucmm_optin', 'no' );
+                    // Retrieve WPB SDK existing option and set user_skip
+                    $sdk_data = json_decode(get_option('wpb_sdk_under-construction-maintenance-mode'), true);
+                    $sdk_data['user_skip'] = '1';
+                    $sdk_data_json = json_encode($sdk_data);
+                    update_option('wpb_sdk_under-construction-maintenance-mode', $sdk_data_json);
+				} elseif ( isset( $_POST['ucmm-submit-optin'] ) ) {
+					if ( ! wp_verify_nonce( sanitize_text_field( $_POST['ucmm_submit_optin_nonce'] ), 'ucmm_submit_optin_nonce' ) ) {
+						return;
+					}
+					update_option( '_ucmm_optin', 'yes' );
+                    //WPB SDK OPT IN OPTIONS
+                    $sdk_data = array(
+                        'communication'   => '1',
+                        'diagnostic_info' => '1',
+                        'extensions'      => '1',
+                        'user_skip'      => '0',
+                    );
+                    $sdk_data_json = json_encode($sdk_data);
+                    update_option('wpb_sdk_under-construction-maintenance-mode', $sdk_data_json);
+				} elseif ( ! get_option( '_ucmm_optin' ) && isset( $_GET['page'] ) && ( $_GET['page'] === 'ucmm_settings' || $_GET['page'] === 'under-construction-maintenance-mode' || $_GET['page'] === 'ucmm_settings' || $_GET['page'] === 'abw' ) ) {
+
+				/**
+				 * XSS Attack vector found and fixed.
+				 *
+				 * @since 1.5.11
+				 */
+
+				$page_redirect = '';
+
+				if (isset($_GET['page'])) {
+					if ($_GET['page'] === 'ucmm_settings') {
+						$page_redirect = 'ucmm_settings';
+					} elseif ($_GET['page'] === 'under-construction-maintenance-mode') {
+						$page_redirect = 'under-construction-maintenance-mode';
+					}
+				}
+				
+				wp_redirect( admin_url('admin.php?page=ucmm-optin&redirect-page=' . $page_redirect) );
+				exit;
+
+				} elseif ( get_option( '_ucmm_optin' ) && ( get_option( '_ucmm_optin' ) == 'yes' ) && isset( $_GET['page'] ) && $_GET['page'] === 'ucmm-optin' ) {
+					wp_redirect( admin_url( 'admin.php?page=ucmm_settings' ) );
+					exit;
+				}
+			}
 		}
 
 		public function includes() {

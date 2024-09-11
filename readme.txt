@@ -2,14 +2,14 @@
 Contributors: WPBrigade, hiddenpearls, AbdulWahab610, desideveloper
 Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=author-url-link
 Donate link: Author URI: https://wpbrigade.com/?utm_source=ucmm-org&utm_medium=donate-url-link
-Tags: coming soon, under construction, maintenance mode, behind the scenes, maintenance, comingsoon,
+Tags: coming soon, under construction, maintenance mode, maintenance, comingsoon,
 Requires at least: 5.0
 Tested up to: 6.6
-Stable tag: 1.5.3
+Stable tag: 2.0.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Under Construction is a simple plugin for setting up Under Construction, Coming Soon and Maintenance Mode landing pages within 5 seconds using WordPress Customizer.
+Under Construction is a simple plugin for setting up Under Construction, Coming Soon and Maintenance Mode using WordPress Customizer.
 
 == Description ==
 
@@ -93,6 +93,10 @@ This section describes how to install the plugin and get it working.
 
 
 == Changelog ==
+
+= 2.0.0 – 2024-09-11 =
+* Security Fix: Fixed Opt-out and Opt-in consent.
+* Enhancement: Code re-factorization and optimization.
 
 = 1.5.3 – 2024-08-22 =
 * Enhancement: Code re-factorization and optimization.
@@ -214,5 +218,5 @@ This section describes how to install the plugin and get it working.
 
 == Upgrade Notice ==
 
-= 1.5.2 =
+= 2.0.0 =
 Upgrade Immediately

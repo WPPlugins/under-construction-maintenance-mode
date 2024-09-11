@@ -67,7 +67,23 @@ if ( ! class_exists( 'UCMM_Plugin_Meta' ) ) :
 			if ( $file == $this_plugin ) {
 
 				$settings_link = sprintf( esc_html__( '%1$s Settings %2$s | %3$s Customize %4$s', 'ucmm-wpbrigade' ), '<a href="' . admin_url( 'admin.php?page=ucmm_settings' ) . '">', '</a>', '<a href="' . admin_url( 'admin.php?page=under-construction-maintenance-mode' ) . '">', '</a>' );
+				
+				$sdk_data = json_decode(get_option('wpb_sdk_under-construction-maintenance-mode'), true);
+				// Initialize the options or set defaults if not found
+				$communication   = isset($sdk_data['communication']) ? $sdk_data['communication'] : '0';
+				$diagnostic_info = isset($sdk_data['diagnostic_info']) ? $sdk_data['diagnostic_info'] : '0';
+				$extensions      = isset($sdk_data['extensions']) ? $sdk_data['extensions'] : '0';
 
+				// Check if any option is set to '1' and build the settings link
+				if ('1' == $communication || '1' == $diagnostic_info || '1' == $extensions) {
+					$settings_link .= sprintf(esc_html__('|  %1$s Opt Out %2$s ', 'under-construction-maintenance-mode'), '<a class="opt-out" href="' . admin_url('admin.php?page=ucmm_settings') . '">', '</a>');
+				} else {
+					if('yes' == get_option( '_ucmm_optin' )) {
+                        update_option('_ucmm_optin', 'no');
+                    }
+					$settings_link .= sprintf(esc_html__('|  %1$s Opt In %2$s ', 'under-construction-maintenance-mode'),'<a href="' . admin_url('admin.php?page=ucmm-optin') . '">','</a>');
+				}
+				
 				array_unshift( $links, $settings_link );
 
 			}
